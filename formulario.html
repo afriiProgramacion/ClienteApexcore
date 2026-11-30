@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App de Usuarios y Contacto</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Gestión de Usuarios y Contacto</h1>
+    <nav>
+      <button type="button" data-vista="registro">Registro</button>
+      <button type="button" data-vista="contacto">Contacto</button>
+      <button type="button" data-vista="usuarios">Usuarios</button>
+      <button type="button" data-vista="mensajes">Mensajes</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="vista-registro" class="vista activa">
+      <h2>Formulario de Registro</h2>
+      <form id="form-registro" novalidate>
+        <div class="campo">
+          <label for="reg-usuario">Nombre de usuario *</label>
+          <input type="text" id="reg-usuario" name="usuario" required minlength="2" maxlength="30">
+          <span class="error" id="err-reg-usuario" aria-live="polite"></span>
+        </div>
+
+        <div class="campo">
+          <label for="reg-email">Correo electrónico *</label>
+          <input type="email" id="reg-email" name="email" required maxlength="100">
+          <span class="error" id="err-reg-email" aria-live="polite"></span>
+        </div>
+
+        <div class="campo">
+          <label for="reg-password">Contraseña *</label>
+          <input type="password" id="reg-password" name="password" required minlength="8" maxlength="50">
+          <span class="error" id="err-reg-password" aria-live="polite"></span>
+        </div>
+
+        <div class="campo">
+          <label for="reg-repetir">Repetir contraseña *</label>
+          <input type="password" id="reg-repetir" name="repetir" required>
+          <span class="error" id="err-reg-repetir" aria-live="polite"></span>
+        </div>
+
+        <div class="campo">
+          <label for="reg-nacimiento">Fecha de nacimiento *</label>
+          <input type="date" id="reg-nacimiento" name="nacimiento" required max="">
+          <span class="error" id="err-reg-nacimiento" aria-live="polite"></span>
+        </div>
+
+        <div class="campo checkbox">
+          <input type="checkbox" id="reg-terminos" name="terminos" required>
+          <label for="reg-terminos">Acepto las condiciones de uso *</label>
+          <span class="error" id="err-reg-terminos" aria-live="polite"></span>
+        </div>
+
+        <input type="hidden" name="id" id="reg-id">
+
+        <div class="acciones">
+          <button type="submit">Guardar</button>
+          <button type="button" id="btn-cancelar-edicion" hidden>Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="vista-contacto" class="vista">
+      <h2>Formulario de Contacto</h2>
+      <form id="form-contacto" novalidate>
+        <div class="campo">
+          <label for="con-nombre">Nombre *</label>
+          <input type="text" id="con-nombre" name="nombre" required minlength="2" maxlength="50">
+          <span class="error" id="err-con-nombre" aria-live="polite"></span>
+        </div>
+
+        <div class="campo">
+          <label for="con-email">Correo electrónico *</label>
+          <input type="email" id="con-email" name="email" required maxlength="100">
+          <span class="error" id="err-con-email" aria-live="polite"></span>
+        </div>
+
+        <div class="campo">
+          <label for="con-telefono">Teléfono</label>
+          <input type="tel" id="con-telefono" name="telefono" maxlength="20" placeholder="+34 600 000 000">
+          <span class="error" id="err-con-telefono" aria-live="polite"></span>
+        </div>
+
+        <div class="campo checkbox">
+          <input type="checkbox" id="con-llamar" name="prefiereLlamada">
+          <label for="con-llamar">Prefiero que me llaméis</label>
+        </div>
+
+        <div class="campo">
+          <label for="con-motivo">Motivo *</label>
+          <select id="con-motivo" name="motivo" required>
+            <option value="">-- Selecciona --</option>
+            <option value="reserva">Reservar mesa</option>
+            <option value="incidencia">Incidencia con un pedido</option>
+            <option value="ruta">Proponer una ruta</option>
+            <option value="otro">Otro</option>
+          </select>
+          <span class="error" id="err-con-motivo" aria-live="polite"></span>
+        </div>
+
+        <div class="campo">
+          <label for="con-mensaje">Mensaje *</label>
+          <textarea id="con-mensaje" name="mensaje" required minlength="10" maxlength="500" rows="5"></textarea>
+          <div class="contador"><span id="contador-mensaje">0</span>/500 caracteres</div>
+          <span class="error" id="err-con-mensaje" aria-live="polite"></span>
+        </div>
+
+        <div class="acciones">
+          <button type="submit">Enviar</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="vista-usuarios" class="vista">
+      <h2>Usuarios Registrados</h2>
+      <table id="tabla-usuarios">
+        <thead>
+          <tr>
+            <th>Usuario</th>
+            <th>Correo</th>
+            <th>Fecha nacimiento</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="sin-usuarios" hidden>No hay usuarios registrados</p>
+    </section>
+
+    <section id="vista-mensajes" class="vista">
+      <h2>Mensajes Enviados</h2>
+      <ul id="lista-mensajes"></ul>
+      <p id="sin-mensajes" hidden>No hay mensajes</p>
+    </section>
+  </main>
+
+  <dialog id="dialog-confirmar">
+    <p>¿Estás seguro de que quieres borrar este elemento?</p>
+    <menu>
+      <button type="button" id="btn-confirmar-si">Sí, borrar</button>
+      <button type="button" id="btn-confirmar-no">Cancelar</button>
+    </menu>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
