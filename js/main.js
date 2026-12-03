@@ -109,9 +109,16 @@ if (contenedorPilotos) {
     totalPilotos: lista.length,
     totalEscuderias
   };
-}
-contarResumenPilotos()
   
+}
+const resumen = contarResumenPilotos(pilotos)
+//resumen.textContent = "Hay 11 pilotos y 8 escuderías"
+const resumenPilotos = document.querySelector("#resumen-pilotos")
+if (resumenPilotos) {
+  resumenPilotos.textContent =
+    `${resumen.totalPilotos} pilotos y ${resumen.totalEscuderias} escuderías distintas.`;
+}
+
 function aplicarFiltros() {
     const texto = (inputBusqueda ? inputBusqueda.value : "").trim().toLowerCase();
     const escId = selectEscuderia ? selectEscuderia.value : "";
