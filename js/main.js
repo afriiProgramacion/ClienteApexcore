@@ -151,6 +151,7 @@ if (contenedorPilotos) {
   
 }
 const resumen = contarResumenPilotos(pilotos)
+
 //resumen.textContent = "Hay 11 pilotos y 8 escuderías"
 const resumenPilotos = document.querySelector("#resumen-pilotos")
 if (resumenPilotos) {
