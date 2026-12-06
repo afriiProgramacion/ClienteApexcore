@@ -1,47 +1,75 @@
-const CLAVE_USUARIOS = 'app_usuarios';
-const CLAVE_MENSAJES = 'app_mensajes';
 
-function leer(coleccion) {
-  const clave = coleccion === 'usuarios' ? CLAVE_USUARIOS : CLAVE_MENSAJES;
-  const datos = localStorage.getItem(clave);
-  return datos ? JSON.parse(datos) : [];
+const API_URL = 'http://localhost:3000';
+
+// Obtener todos los elementos de una colección
+export async function obtenerTodos(coleccion, parametros = null) {
+  let url = `${API_URL}/${coleccion}`;
+
+  if (parametros) {
+    url += `?${parametros.toString()}`;
+  }
+
+  const respuesta = await fetch(url);
+
+  if (!respuesta.ok) {
+    throw new Error('Error al obtener los datos');
+  }
+
+  return await respuesta.json();
 }
 
-function escribir(coleccion, datos) {
-  const clave = coleccion === 'usuarios' ? CLAVE_USUARIOS : CLAVE_MENSAJES;
-  localStorage.setItem(clave, JSON.stringify(datos));
+// Obtener un elemento por su ID
+export async function obtenerPorId(coleccion, id) {
+  const respuesta = await fetch(`${API_URL}/${coleccion}/${id}`);
+
+  if (!respuesta.ok) {
+    throw new Error('Error al obtener el elemento');
+  }
+
+  return await respuesta.json();
 }
 
-export function obtenerTodos(coleccion) {
-  return leer(coleccion);
+// Crear un elemento
+export async function crear(coleccion, dato) {
+  const respuesta = await fetch(`${API_URL}/${coleccion}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(dato)
+  });
+
+  if (!respuesta.ok) {
+    throw new Error('Error al crear el elemento');
+  }
+
+  return await respuesta.json();
 }
 
-export function obtenerPorId(coleccion, id) {
-  const datos = leer(coleccion);
-  return datos.find(item => item.id === id) || null;
+// Actualizar un elemento
+export async function actualizar(coleccion, id, dato) {
+  const respuesta = await fetch(`${API_URL}/${coleccion}/${id}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(dato)
+  });
+
+  if (!respuesta.ok) {
+    throw new Error('Error al actualizar el elemento');
+  }
+
+  return await respuesta.json();
 }
 
-export function crear(coleccion, dato) {
-  const datos = leer(coleccion);
-  const nuevo = { ...dato, id: crypto.randomUUID(), fechaCreacion: new Date().toISOString() };
-  datos.push(nuevo);
-  escribir(coleccion, datos);
-  return nuevo;
-}
+// Borrar un elemento
+export async function borrar(coleccion, id) {
+  const respuesta = await fetch(`${API_URL}/${coleccion}/${id}`, {
+    method: 'DELETE'
+  });
 
-export function actualizar(coleccion, id, dato) {
-  const datos = leer(coleccion);
-  const idx = datos.findIndex(item => item.id === id);
-  if (idx === -1) return null;
-  datos[idx] = { ...datos[idx], ...dato };
-  escribir(coleccion, datos);
-  return datos[idx];
-}
-
-export function borrar(coleccion, id) {
-  const datos = leer(coleccion);
-  const filtrados = datos.filter(item => item.id !== id);
-  if (filtrados.length === datos.length) return false;
-  escribir(coleccion, filtrados);
-  return true;
+  if (!respuesta.ok) {
+    throw new Error('Error al borrar el elemento');
+  }
 }

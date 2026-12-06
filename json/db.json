@@ -1,5 +1,6 @@
-var pilotos = [
-  {
+{
+  "pilotos": [
+     {
     "id": 1,
     "dorsal": 1,
     "nombre": "Lando NORRIS",
@@ -114,15 +115,14 @@ var pilotos = [
     "dorsal": 81,
     "nombre": "Óscar PIASTRI",
     "siglas": "PIA",
-    "país":"Australia",
+    "pais":"Australia",
     "escuderiaId": "mclaren",
     "equipo": "McLaren",
     "foto": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvVBPzAQBndFaNKw00LiLo_eiLwk2WySwQleqlIg7nsL0XdYIl9lfKGqt3&s=10"
   }
-];
-
-var escuderias = [
-  {
+  ],
+  "escuderias": [
+     {
     "id": "mclaren",
     "nombre": "McLaren",
     "color": "#F47600"
@@ -161,5 +161,23 @@ var escuderias = [
     "id": "ferrari",
     "nombre": "Ferrari",
     "color": "#ED1131"
+  },
+  {
+    "id": "williams",
+    "nombre": "Williams",
+    "color": "#1868DB"
+  },
+  {
+    "id": "racing-bulls",
+    "nombre": "Racing Bulls",
+    "color": "#6692FF"
+  },
+  {
+    "id": "haas",
+    "nombre": "Haas",
+    "color": "#B6BABD"
   }
-];
+  ],
+  "usuarios": [],
+  "mensajes": []
+}

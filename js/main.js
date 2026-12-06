@@ -1,3 +1,8 @@
+import { obtenerTodos } from './almacen.js';
+
+let pilotos = [];
+let escuderias = [];
+
 // ===== Helpers =====
 function obtenerEscuderia(id) {
   return (typeof escuderias !== "undefined" ? escuderias : []).find((e) => e.id === id);
@@ -77,7 +82,41 @@ function renderPilotos(lista) {
     });
     contenedorPilotos.appendChild(pilotoDiv);
   });
+};
+
+const contenedorEscuderias = document.getElementById("contenedor-escuderias");
+function renderEscuderias(lista) {
+  if (!contenedorEscuderias) return;
+    contenedorEscuderias.innerHTML = "";
+  if (!lista || lista.length === 0) {
+    contenedorEscuderias.innerHTML = "<p>No se encontraron Escuderías.</p>";
+    return;
+  }
+  for (const escuderia of lista) {
+    const escuderiaDiv = document.createElement("div")
+    escuderiaDiv.classList.add("escuderia")
+
+      if (escuderia.color) {
+        escuderiaDiv.style.borderTopColor = escuderia.color
+      }
+      escuderiaDiv.innerHTML = `<h2>${escuderia.nombre}</h2>
+      <p>Color: ${escuderia.color}</p>`;
+
+      escuderiaDiv.addEventListener("click", () => {
+      //const esc = obtenerEscuderia(piloto.escuderiaId);
+      const fichaHTML = `
+        <h2>${escuderia.nombre}</h2>
+        <p><strong>Equipo (Escudería):</strong> ${escuderia.color}</p>
+      `;
+      const detalleEscuderia = document.getElementById("detalle-escuderia");
+      if (detalleEscuderia) detalleEscuderia.innerHTML = fichaHTML + '<button type="button" onclick="this.parentElement.innerHTML=\'\'">Cerrar</button>';
+      abrirModal(fichaHTML);
+    });
+    contenedorEscuderias.appendChild(escuderiaDiv);
+  }
+   
 }
+
 
 if (contenedorPilotos) {
   renderPilotos(typeof pilotos !== "undefined" ? pilotos : []);
@@ -119,6 +158,15 @@ if (resumenPilotos) {
     `${resumen.totalPilotos} pilotos y ${resumen.totalEscuderias} escuderías distintas.`;
 }
 
+/*function contarResumenEscuerias (lista) {
+const vistos = []
+let totalEscuderias = 0
+for (const escuderias of lista) {
+  if (escuderia)
+}
+}*/
+
+
 function aplicarFiltros() {
     const texto = (inputBusqueda ? inputBusqueda.value : "").trim().toLowerCase();
     const escId = selectEscuderia ? selectEscuderia.value : "";
@@ -140,8 +188,7 @@ function aplicarFiltros() {
 }
 
 // ===== Escuderías =====
-const contenedorEscuderias = document.getElementById("contenedor-escuderias");
-if (contenedorEscuderias) {
+/* if (contenedorEscuderias) {
   (typeof escuderias !== "undefined" ? escuderias : []).forEach((escuderia) => {
     const escuderiaDiv = document.createElement("div");
     escuderiaDiv.classList.add("escuderia");
@@ -164,3 +211,20 @@ if (contenedorEscuderias) {
     contenedorEscuderias.appendChild(escuderiaDiv);
   });
 }
+*/
+async function iniciarApexCore() {
+  try {
+    pilotos = await obtenerTodos('pilotos');
+    escuderias = await obtenerTodos('escuderias');
+    console.log('Pilotos:', pilotos);
+    console.log('Escuderías:', escuderias);
+
+    renderPilotos(pilotos);
+    renderEscuderias(escuderias);
+
+  } catch (error) {
+    console.error('Error al cargar ApexCore:', error);
+  }
+}
+
+iniciarApexCore();

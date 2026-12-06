@@ -514,7 +514,132 @@ select {
 }
 
 
-/* 12. FOOTER */
+/* 12. ESCUDERÍAS */
+
+.escuderias-section {
+    margin-top: 20px;
+}
+
+.escuderias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+
+/* TARJETA DE ESCUDERÍA */
+
+.escuderia {
+    position: relative;
+    min-width: 0;
+    padding: 24px;
+
+    background: linear-gradient(145deg, #1c2531, #111720);
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.escuderia:hover {
+    transform: translateY(-8px);
+    border-color: var(--color-primary);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+
+/* NOMBRE Y DATOS */
+
+.escuderia h2 {
+    color: var(--color-text);
+    font-size: 1.3rem;
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 10px;
+}
+
+.escuderia p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    padding: 4px 0;
+}
+
+.escuderia p strong {
+    color: var(--color-text);
+}
+
+
+/* MUESTRA DE COLOR (la bolita de al lado del HEX) */
+
+.color-swatch {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin-left: 8px;
+    vertical-align: -4px;
+
+    background-color: var(--color-surface-hover);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.28);
+}
+
+
+/* DETALLE DE LA ESCUDERÍA */
+
+.detalle-escuderia {
+    margin-top: 40px;
+}
+
+.detalle-escuderia:empty {
+    display: none;
+}
+
+/* AVISOS FLOTANTES (TOAST) */
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    z-index: 1100;
+
+    padding: 13px 22px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-secondary);
+    border-radius: var(--radius-sm);
+
+    color: var(--color-text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+
+    opacity: 0;
+    transform: translate(-50%, 20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.toast-exito {
+    border-left-color: #2ecc71;
+}
+
+.toast-error {
+    border-left-color: var(--color-primary);
+}
+
+
+/* 13. FOOTER */
 
 .footer {
     padding: 40px 5%;
@@ -539,7 +664,7 @@ select {
 }
 
 
-/* 13. RESPONSIVE - TABLETS */
+/* 14. RESPONSIVE - TABLETS */
 
 @media (max-width: 768px) {
 
@@ -571,10 +696,14 @@ select {
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     }
 
+    .escuderias-grid {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
 }
 
 
-/* 14. RESPONSIVE - MÓVILES */
+/* 15. RESPONSIVE - MÓVILES */
 
 @media (max-width: 480px) {
 
@@ -589,6 +718,19 @@ select {
     .pilotos-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
+    }
+
+    .escuderias-grid {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .escuderia {
+        padding: 18px;
+    }
+
+    .escuderia h2 {
+        font-size: 1.1rem;
     }
 
     .piloto-foto {
@@ -620,7 +762,7 @@ select {
 }
 
 
-/* 15. ACCESIBILIDAD */
+/* 16. ACCESIBILIDAD */
 
 @media (prefers-reduced-motion: reduce) {
 
