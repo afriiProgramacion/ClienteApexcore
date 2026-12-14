@@ -1,77 +1,87 @@
-import { escaparHTML } from '../ui.js';
+import { obtenerTodos } from '../almacen.js';
 
-export function vistaCircuitos(router, store) {
+function escapar(texto) {
+  return String(texto ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+export function vistaCircuitos({ router }) {
   return {
     html: `
-      <main class="main-content" id="contenido">
-        <section class="page-intro">
-          <span class="eyebrow">TEMPORADA 2026</span>
-          <h1>Circuitos del <span>calendario</span></h1>
-          <p>Recorre las sedes del mundial y consulta la ficha de cada circuito.</p>
-        </section>
-        <section class="pilotos-section">
-          <div class="section-heading"><h2>El calendario</h2><span>F1 / 2026</span></div>
-          <div id="contenedor-circuitos" class="pilotos-grid"></div>
-        </section>
-      </main>
+      <section class="page-intro">
+        <span class="eyebrow">CALENDARIO 2026</span>
+        <h1>Circuitos del <span>mundial</span></h1>
+        <p>Los trazados donde se decide el campeonato.</p>
+      </section>
+      <section class="pilotos-section">
+        <div class="section-heading"><h2>Circuitos</h2><span>F1 / 2026</span></div>
+        <div id="contenedor-circuitos" class="pilotos-grid"></div>
+        <p id="estado-circuitos" class="error" aria-live="polite"></p>
+      </section>
     `,
-    async mount(ctx) {
-      const contenedor = document.querySelector('#contenedor-circuitos');
+    async mount() {
+      const contenedor = document.getElementById('contenedor-circuitos');
+      const estado = document.getElementById('estado-circuitos');
       try {
-        const circuitos = await store.cargar('circuitos');
-
+        const circuitos = await obtenerTodos('circuitos');
+        contenedor.innerHTML = '';
         circuitos.forEach((circuito) => {
-          const tarjeta = document.createElement('div');
-          tarjeta.className = 'piloto';
-          tarjeta.style.borderTopColor = circuito.color || '#e63946';
-          tarjeta.innerHTML = `
-            <h2>${escaparHTML(circuito.nombre)}</h2>
-            <p>${escaparHTML(circuito.pais)}</p>
-            <p class="piloto-nac">${escaparHTML(circuito.localidad)}</p>
+          const card = document.createElement('article');
+          card.className = 'piloto';
+          card.tabIndex = 0;
+          card.innerHTML = `
+            <h2>${escapar(circuito.nombre)}</h2>
+            <p>${escapar(circuito.localidad)} · ${escapar(circuito.pais)}</p>
+            <p>${escapar(circuito.longitudKm)} km · ${escapar(circuito.vueltas)} vueltas</p>
           `;
-          tarjeta.addEventListener('click', () => {
-            router.navegar(`/circuitos/${circuito.id}`);
-          }, { signal: ctx.signal });
-          contenedor.append(tarjeta);
+          const abrir = () => router.navegar(`/circuitos/${circuito.id}`);
+          card.addEventListener('click', abrir);
+          card.addEventListener('keydown', (e) => { if (e.key === 'Enter') abrir(); });
+          contenedor.appendChild(card);
         });
       } catch (error) {
-        contenedor.innerHTML = `<p class="error">Error al cargar circuitos: ${escaparHTML(error.message)}. ¿Está el servidor corriendo? (npm run api)</p>`;
+        estado.textContent = `Error al cargar circuitos: ${error.message}. ¿Está el servidor corriendo? (npm run api)`;
       }
-    },
-    destroy() {}
+    }
   };
 }
 
-export function vistaDetalleCircuito(router, store) {
+export function vistaDetalleCircuito({ params }) {
   return {
-    html: `<main class="main-content" id="contenido"><p>Cargando ficha…</p></main>`,
-    async mount(ctx) {
-      const outlet = document.querySelector('#contenido');
+    html: `
+      <section class="page-intro">
+        <a href="#/circuitos" class="btn-volver">← Volver a circuitos</a>
+        <p id="estado-detalle">Cargando circuito...</p>
+      </section>
+      <section id="detalle-circuito" class="detalle-piloto"></section>
+    `,
+    async mount() {
+      const estado = document.getElementById('estado-detalle');
+      const detalle = document.getElementById('detalle-circuito');
       try {
-        const circuitos = await store.cargar('circuitos');
-        const circuito = circuitos.find((c) => String(c.id) === ctx.params.id);
-
+        const circuitos = await obtenerTodos('circuitos');
+        const circuito = circuitos.find((c) => String(c.id) === String(params.id));
         if (!circuito) {
-          outlet.innerHTML = `<section class="page-intro"><h1>Circuito no encontrado</h1><a href="#/circuitos" class="btn btn-secondary">Volver a circuitos</a></section>`;
+          estado.textContent = 'Circuito no encontrado.';
           return;
         }
-
-        outlet.innerHTML = `
-          <section class="page-intro">
-            <span class="eyebrow">FICHA DEL CIRCUITO</span>
-            <h1>${escaparHTML(circuito.nombre)}</h1>
-            <p><strong>País:</strong> ${escaparHTML(circuito.pais)}</p>
-            <p><strong>Localidad:</strong> ${escaparHTML(circuito.localidad)}</p>
-            <p><strong>Longitud:</strong> ${escaparHTML(circuito.longitud)} km</p>
-            <p><strong>Vueltas:</strong> ${escaparHTML(circuito.vueltas)}</p>
-            <p>${escaparHTML(circuito.descripcion)}</p>
-            <a href="#/circuitos" class="btn btn-secondary">Volver a circuitos</a>
-          </section>
+        estado.textContent = '';
+        detalle.innerHTML = `
+          <article class="piloto piloto--detalle">
+            <h2>${escapar(circuito.nombre)}</h2>
+            <p><strong>País:</strong> ${escapar(circuito.pais)}</p>
+            <p><strong>Localidad:</strong> ${escapar(circuito.localidad)}</p>
+            <p><strong>Longitud:</strong> ${escapar(circuito.longitudKm)} km</p>
+            <p><strong>Vueltas:</strong> ${escapar(circuito.vueltas)}</p>
+            <p><strong>Curvas:</strong> ${escapar(circuito.curvas)}</p>
+          </article>
         `;
       } catch (error) {
-        outlet.innerHTML = `<p class="error">No se ha podido cargar la ficha: ${escaparHTML(error.message)}</p>`;
+        estado.innerHTML = `<span class="error">Error al cargar el circuito: ${escapar(error.message)}.</span>`;
       }
-    },
-    destroy() {}
+    }
   };
 }

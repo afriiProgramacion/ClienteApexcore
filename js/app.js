@@ -1,114 +1,54 @@
 import { ApexRouter } from './router.js';
-import { ApexStore } from './store.js';
-import * as sesion from './sesion.js';
+import { initSesion, obtenerSesion, pintarPerfil } from './sesion.js';
 import { vistaInicio } from './vistas/inicio.js';
-import { vistaAcademy } from './vistas/academy.js';
 import { vistaPilotos, vistaDetallePiloto } from './vistas/pilotos.js';
 import { vistaEscuderias, vistaDetalleEscuderia } from './vistas/escuderias.js';
 import { vistaCircuitos, vistaDetalleCircuito } from './vistas/circuitos.js';
+import { vistaAcademy } from './vistas/academy.js';
 import { vistaRegistro } from './vistas/registro.js';
 import { vistaLogin } from './vistas/login.js';
 import { vistaContacto } from './vistas/contacto.js';
 import { vistaUsuarios } from './vistas/usuarios.js';
 import { vistaMensajes } from './vistas/mensajes.js';
-import { vistaNoEncontrado } from './vistas/noEncontrado.js';
+import { vistaPerfil } from './vistas/perfil.js';
+import { vistaNoEncontrada } from './vistas/noEncontrado.js';
 
-const store = new ApexStore();
-
-const rutas = [
-  { path: '/', vista: () => vistaInicio(), titulo: 'Inicio' },
-  { path: '/pilotos', vista: () => vistaPilotos(router, store), titulo: 'Pilotos' },
-  { path: '/pilotos/:id', vista: () => vistaDetallePiloto(router, store), titulo: 'Piloto' },
-  { path: '/escuderias', vista: () => vistaEscuderias(router, store), titulo: 'Escuderías' },
-  { path: '/escuderias/:id', vista: () => vistaDetalleEscuderia(router, store), titulo: 'Escudería' },
-  { path: '/circuitos', vista: () => vistaCircuitos(router, store), titulo: 'Circuitos' },
-  { path: '/circuitos/:id', vista: () => vistaDetalleCircuito(router, store), titulo: 'Circuito' },
-  { path: '/academy', vista: () => vistaAcademy(), titulo: 'Academy' },
-  { path: '/registro', vista: () => vistaRegistro(router, store), titulo: 'Registro' },
-  { path: '/login', vista: () => vistaLogin(router, store), titulo: 'Login' },
-  { path: '/contacto', vista: () => vistaContacto(store), titulo: 'Contacto' },
-  { path: '/usuarios', vista: () => vistaUsuarios(router, store), titulo: 'Usuarios', guard: 'sesion' },
-  { path: '/mensajes', vista: () => vistaMensajes(router, store), titulo: 'Mensajes', guard: 'sesion' },
-  { path: '/404', vista: () => vistaNoEncontrado(), titulo: 'No encontrado' }
-];
+const outlet = document.getElementById('app');
+const sesion = { obtenerSesion };
 
 const router = new ApexRouter({
-  outlet: document.querySelector('#app'),
-  rutas,
+  outlet,
   sesion,
-  notFound: vistaNoEncontrado
+  notFound: vistaNoEncontrada,
+  rutas: [
+    { path: '/', titulo: 'Inicio', vista: () => vistaInicio() },
+    { path: '/pilotos', titulo: 'Pilotos', vista: (ctx) => vistaPilotos(ctx) },
+    { path: '/pilotos/:id', titulo: 'Detalle de piloto', vista: (ctx) => vistaDetallePiloto(ctx) },
+    { path: '/escuderias', titulo: 'Escuderías', vista: (ctx) => vistaEscuderias(ctx) },
+    { path: '/escuderias/:id', titulo: 'Detalle de escudería', vista: (ctx) => vistaDetalleEscuderia(ctx) },
+    { path: '/circuitos', titulo: 'Circuitos', vista: (ctx) => vistaCircuitos(ctx) },
+    { path: '/circuitos/:id', titulo: 'Detalle de circuito', vista: (ctx) => vistaDetalleCircuito(ctx) },
+    { path: '/academy', titulo: 'Academy', vista: () => vistaAcademy() },
+    { path: '/registro', titulo: 'Registro', vista: () => vistaRegistro() },
+    { path: '/login', titulo: 'Login', vista: (ctx) => vistaLogin(ctx) },
+    { path: '/contacto', titulo: 'Contacto', vista: () => vistaContacto() },
+    { path: '/usuarios', titulo: 'Usuarios', protegida: true, vista: () => vistaUsuarios() },
+    { path: '/mensajes', titulo: 'Mensajes', protegida: true, vista: () => vistaMensajes() },
+    { path: '/perfil', titulo: 'Perfil', protegida: true, vista: () => vistaPerfil() }
+  ]
 });
 
-const enlaces = [
-  ['/', 'Inicio'],
-  ['/pilotos', 'Pilotos'],
-  ['/escuderias', 'Escuderías'],
-  ['/circuitos', 'Circuitos'],
-  ['/academy', 'Academy'],
-  ['/contacto', 'Contacto'],
-  ['/registro', 'Registro']
-];
-
-function pintarNavegacion(actual) {
+router.onChange = (path) => {
   document.querySelectorAll('[data-ruta]').forEach((enlace) => {
-    const destino = enlace.dataset.ruta;
-    const activo = destino === '/' ? actual.path === '/' : actual.path.startsWith(destino);
-    enlace.classList.toggle('active', activo);
-    if (activo) enlace.setAttribute('aria-current', 'page');
+    const ruta = enlace.dataset.ruta;
+    const activa = ruta === '/' ? path === '/' : path.startsWith(ruta);
+    enlace.classList.toggle('active', activa);
+    if (activa) enlace.setAttribute('aria-current', 'page');
     else enlace.removeAttribute('aria-current');
   });
-}
+  pintarPerfil(router);
+};
 
-function crearShell() {
-  const nav = enlaces
-    .map(([ruta, texto]) => `<li><a href="#${ruta}" data-ruta="${ruta}">${texto}</a></li>`)
-    .join('');
-
-  document.querySelector('#app').innerHTML = `
-    <header class="header">
-      <nav class="navbar" aria-label="Navegación principal">
-        <a href="#/" class="logo" data-ruta="/">APEX<span>CORE</span></a>
-        <ul class="nav-links">${nav}</ul>
-        <div class="perfil-sesion" data-perfil-sesion></div>
-      </nav>
-    </header>
-    <div id="vista"></div>
-    <footer class="footer">
-      <p>La pasión por la Fórmula 1 empieza aquí.</p>
-      <span class="copyright">© 2026 ApexCore. Todos los derechos reservados.</span>
-    </footer>
-  `;
-
-  router.outlet = document.querySelector('#vista');
-}
-
-function iniciar() {
-  crearShell();
-  sesion.initSesion(router);
-  router.onChange = pintarNavegacion;
-  router.start();
-
-  const compatibilidad = {
-    'index.html': '/',
-    'pilotos.html': '/pilotos',
-    'escuderias.html': '/escuderias',
-    'circuitos.html': '/circuitos',
-    'academy.html': '/academy',
-    'formulario.html': '/registro'
-  };
-
-  const actual = window.location.hash.replace(/^#/, '') || '';
-  const [archivo] = actual.split('#');
-  if (compatibilidad[archivo]) {
-    router.navegar(compatibilidad[archivo], { reemplazar: true });
-    return;
-  }
-
-  if (!window.location.hash) {
-    router.navegar('/', { reemplazar: true });
-    return;
-  }
-
-}
-
-iniciar();
+window.addEventListener('apexcore:sesion', () => pintarPerfil(router));
+router.start();
+initSesion(router);

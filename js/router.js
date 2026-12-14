@@ -1,134 +1,92 @@
 /**
- * Enrutador propio de ApexCore.
- * Usa el hash (#/ruta) para que cada vista sea pegable y recargable
- * incluso en servidores estáticos sin reglas de rewrite.
+ * Router hash para la SPA de ApexCore.
+ * Usa #/ruta para que la vista sea pegable y recargable en servidor estático.
  */
 export class ApexRouter {
-  constructor({ outlet, rutas, sesion, notFound }) {
+  constructor({ outlet, rutas, notFound, sesion = null }) {
     this.outlet = outlet;
     this.rutas = [];
-    this.sesion = sesion;
     this.notFound = notFound;
-    this.actual = null;
-    this.controlador = null;
-    this.vista = null;
+    this.sesion = sesion;
+    this.vistaActual = null;
     this.onChange = null;
 
     this.registrarRutas(rutas);
-    this.resolve = this.resolve.bind(this);
+    this.resolver = this.resolver.bind(this);
   }
 
   registrarRutas(rutas) {
     rutas.forEach((ruta) => {
       const partes = ruta.path.split('/').filter(Boolean);
-      this.rutas.push({
-        ...ruta,
-        partes,
-        patron: new RegExp(
-          `^/${partes.map((p) => (p.startsWith(':') ? '([^/]+)' : p)).join('/')}/?$`
-        )
-      });
+      const patron = new RegExp(
+        `^/${partes.map((p) => (p.startsWith(':') ? '([^/]+)' : p)).join('/')}/?$`
+      );
+      this.rutas.push({ ...ruta, partes, patron });
     });
   }
 
   start() {
-    window.addEventListener('hashchange', this.resolve);
-    this.resolve();
+    window.addEventListener('hashchange', this.resolver);
+    if (!window.location.hash) {
+      this.navegar('/', { reemplazar: true });
+    } else {
+      this.resolver();
+    }
   }
 
   navegar(ruta, { reemplazar = false } = {}) {
-    const destino = `#${ruta.startsWith('/') ? ruta : `/${ruta}`}`;
-
-    if (window.location.hash === destino) {
-      this.resolve();
+    const hash = `#${ruta.startsWith('/') ? ruta : `/${ruta}`}`;
+    if (reemplazar) {
+      window.history.replaceState(null, '', hash);
+      this.resolver();
       return;
     }
-
-    if (reemplazar) {
-      window.history.replaceState(null, '', destino);
-      this.resolve();
-    } else {
-      window.location.hash = destino;
-    }
+    window.location.hash = hash;
   }
 
   parsear(hash) {
     const limpio = (hash || '').replace(/^#/, '') || '/';
-    const [path, queryString = ''] = limpio.split('?');
-    const query = Object.fromEntries(new URLSearchParams(queryString));
-    const normalized = path.startsWith('/') ? path : `/${path}`;
-    const coincidencia = this.rutas.find((ruta) => ruta.patron.test(normalized));
+    const [camino, cadenaQuery = ''] = limpio.split('?');
+    const path = camino.startsWith('/') ? camino : `/${camino}`;
+    const query = Object.fromEntries(new URLSearchParams(cadenaQuery));
+    const ruta = this.rutas.find((r) => r.patron.test(path));
 
-    if (!coincidencia) {
-      return { ruta: { path: '/404', vista: this.notFound }, params: {}, query };
+    if (!ruta) {
+      return { ruta: { vista: this.notFound, titulo: 'No encontrado' }, params: {}, query, path };
     }
 
-    const valores = normalized.match(coincidencia.patron).slice(1);
+    const valores = path.match(ruta.patron).slice(1);
     const params = {};
-    const dinamicas = coincidencia.partes.filter((parte) => parte.startsWith(':'));
+    ruta.partes
+      .filter((p) => p.startsWith(':'))
+      .forEach((p, i) => {
+        params[p.slice(1)] = decodeURIComponent(valores[i] ?? '');
+      });
 
-    dinamicas.forEach((parte, i) => {
-      params[parte.slice(1)] = decodeURIComponent(valores[i]);
-    });
-
-    return { ruta: coincidencia, params, query };
+    return { ruta, params, query, path };
   }
 
-  async resolve() {
-    const { ruta, params, query } = this.parsear(window.location.hash);
+  async resolver() {
+    const { ruta, params, query, path } = this.parsear(window.location.hash);
 
-    if (ruta.guard === 'sesion' && !this.sesion.obtenerSesion()) {
-      const destino = `/login?next=${encodeURIComponent(
-        (window.location.hash || '#/').replace(/^#/, '')
-      )}`;
-      this.navegar(destino, { reemplazar: true });
+    if (ruta.protegida && this.sesion && !this.sesion.obtenerSesion()) {
+      this.navegar(`/login?next=${encodeURIComponent(path)}`, { reemplazar: true });
       return;
     }
 
-    this.limpiarVista();
-    this.actual = { path: ruta.path, params, query };
-
-    this.onChange?.(this.actual);
-
-    const vista = ruta.vista(this);
-    this.vista = vista;
-
-    this.outlet.innerHTML = vista.html;
-    this.outlet.setAttribute('aria-busy', 'true');
-
-    try {
-      await vista.mount?.(this.crearContexto(params, query));
-      document.title = `ApexCore | ${ruta.titulo || 'ApexCore'}`;
-    } catch (error) {
-      console.error('Error al montar la vista:', error);
-      this.outlet.innerHTML =
-        '<section class="main-content"><h1>Error al cargar la vista</h1>' +
-        '<p>Inténtalo de nuevo o vuelve al inicio.</p></section>';
-    } finally {
-      this.outlet.removeAttribute('aria-busy');
+    if (this.vistaActual?.destroy) {
+      this.vistaActual.destroy();
     }
-  }
 
-  crearContexto(params, query) {
-    return {
-      params,
-      query,
-      router: this,
-      sesion: this.sesion,
-      signal: this.controlador.signal
-    };
-  }
+    const vista = ruta.vista({ router: this, params, query, path });
+    this.vistaActual = vista;
+    this.outlet.innerHTML = vista.html;
 
-  limpiarVista() {
-    this.vista?.destroy?.();
-    this.controlador?.abort();
-    this.vista = null;
-    this.controlador = new AbortController();
-    this.outlet.replaceChildren();
-  }
+    if (vista.mount) {
+      await vista.mount({ router: this, params, query, path });
+    }
 
-  destroy() {
-    window.removeEventListener('hashchange', this.resolve);
-    this.limpiarVista();
+    document.title = `ApexCore | ${ruta.titulo || 'ApexCore'}`;
+    if (this.onChange) this.onChange(path);
   }
 }

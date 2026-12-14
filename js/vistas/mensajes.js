@@ -1,92 +1,40 @@
-import { plantillaMensajes, plantillaDialogo } from '../plantillas.js';
-import { $, limpiarEstado, mostrarEstado } from '../formularios.js';
-import { borrar } from '../almacen.js';
+import { obtenerTodos, borrar } from '../almacen.js';
 
-const motivosTexto = {
-  consulta: 'Consulta sobre Fórmula 1',
-  incidencia: 'Problema con ApexCore',
-  sugerencia: 'Sugerencia para ApexCore',
-  otro: 'Otro'
-};
+function esc(t) { return String(t ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'); }
 
-export function vistaMensajes(router, store) {
+export function vistaMensajes() {
   return {
-    html: `${plantillaMensajes()}${plantillaDialogo()}`,
-    async mount(ctx) {
-      const lista = $('#lista-mensajes');
-      const sinMensajes = $('#sin-mensajes');
-      const estado = $('#estado-mensajes');
-      const dialogo = $('#dialog-confirmar');
-      const signal = ctx.signal;
-      let idABorrar = null;
-
-      try {
-        mostrarEstado(estado, 'Cargando mensajes...');
-        const mensajes = await store.cargar('mensajes');
-        limpiarEstado(estado);
-        lista.replaceChildren();
-        sinMensajes.hidden = mensajes.length > 0;
-
-        mensajes.forEach((mensaje) => {
-          const elemento = document.createElement('li');
-          const cabecera = document.createElement('div');
-          cabecera.className = 'mensaje-header';
-
-          const remitente = document.createElement('span');
-          remitente.textContent = `${mensaje.nombre} <${mensaje.email}>` +
-            (mensaje.telefono ? ` · ${mensaje.telefono}` : '');
-          const fecha = document.createElement('span');
-          fecha.textContent = mensaje.fechaCreacion
-            ? new Date(mensaje.fechaCreacion).toLocaleString()
-            : '';
-          cabecera.append(remitente, fecha);
-
-          const motivo = document.createElement('span');
-          motivo.className = 'mensaje-motivo';
-          motivo.textContent = motivosTexto[mensaje.motivo] || mensaje.motivo;
-
-          const texto = document.createElement('p');
-          texto.className = 'mensaje-texto';
-          texto.textContent = mensaje.mensaje;
-
-          elemento.append(cabecera, motivo, texto);
-
-          const botonBorrar = document.createElement('button');
-          botonBorrar.type = 'button';
-          botonBorrar.className = 'borrar';
-          botonBorrar.textContent = 'Borrar';
-          botonBorrar.addEventListener('click', () => {
-            idABorrar = mensaje.id;
-            dialogo.showModal();
-          }, { signal });
-          elemento.append(botonBorrar);
-
-          lista.append(elemento);
-        });
-      } catch (error) {
-        mostrarEstado(estado, 'No se han podido cargar los mensajes. Comprueba que el servidor está activo.', 'error');
-        console.error(error);
-      }
-
-      $('#btn-confirmar-si')?.addEventListener('click', async () => {
-        if (!idABorrar) return;
+    html: `
+      <section class="page-intro"><span class="eyebrow">ZONA PROTEGIDA</span><h1>Mensajes <span>recibidos</span></h1><p>Mensajes enviados desde el formulario de contacto.</p></section>
+      <section class="vista activa" id="vista-mensajes">
+        <div id="estado-mensajes" aria-live="polite"></div>
+        <ul id="lista-mensajes"></ul>
+        <p id="sin-mensajes" hidden>Todavía no hay mensajes.</p>
+      </section>`,
+    async mount() {
+      const lista = document.getElementById('lista-mensajes');
+      const estado = document.getElementById('estado-mensajes');
+      const sin = document.getElementById('sin-mensajes');
+      async function cargar() {
         try {
-          await borrar('mensajes', idABorrar);
-          store.invalidar('mensajes');
-          await router.resolve();
-        } catch (error) {
-          console.error('No se ha podido eliminar el mensaje:', error);
-        } finally {
-          dialogo.close();
-          idABorrar = null;
-        }
-      }, { signal });
-
-      $('#btn-confirmar-no')?.addEventListener('click', () => {
-        dialogo.close();
-        idABorrar = null;
-      }, { signal });
-    },
-    destroy() {}
+          const mensajes = await obtenerTodos('mensajes');
+          lista.innerHTML = '';
+          sin.hidden = mensajes.length > 0;
+          mensajes.forEach((m) => {
+            const li = document.createElement('li');
+            li.innerHTML = `<strong>${esc(m.nombre)}</strong> (${esc(m.email)}) — ${esc(m.motivo || '')}<p>${esc(m.mensaje)}</p>
+              <button type="button" class="borrar" data-id="${esc(m.id)}">Borrar</button>`;
+            lista.appendChild(li);
+          });
+        } catch (e) { estado.textContent = `Error al cargar mensajes: ${e.message}`; }
+      }
+      lista.addEventListener('click', async (e) => {
+        const btn = e.target.closest('button.borrar'); if (!btn) return;
+        if (!confirm('¿Eliminar este mensaje?')) return;
+        try { await borrar('mensajes', btn.dataset.id); await cargar(); }
+        catch (err) { estado.textContent = `No se pudo borrar: ${err.message}`; }
+      });
+      await cargar();
+    }
   };
 }

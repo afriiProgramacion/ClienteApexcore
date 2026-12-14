@@ -1,32 +1,43 @@
 # Decisiones del Hito 4
 
-## 1. Paso dado con el agente (OpenCode + Langfuse)
+## 1. Punto de partida
 
-**Qué le pedí.** Le pedí al agente, sin que escribiera archivos, que leyera el proyecto y propusiera una arquitectura para convertir las páginas en SPA: mapa de rutas, estructura de archivos, diseño de una clase JavaScript, migración por commits y riesgos. La sesión quedó registrada en Langfuse (comprobado con `node ~/.config/opencode/comprobar-registro.mjs`: repositorio «Client», usuario «africa-galindo», interacción registrada hoy).
+2026-12-14 · Hito 4 · Punto de partida  
+Afri eligió no hacer `git reset` y restaurar el árbol de trabajo al estado exacto que tenía antes de la intervención del agente, para no perder su sesión de Marea de hoy y del otro día. Consideró partir de `origin/main` o reiniciar `main`, pero descartó ambas opciones porque no conservaban su trabajo sin commitear.  
+Ayuda de la IA: comprobó con `git log` y `git stash list` que no había stash y que el punto de partida era `dd2c440` + cambios en el árbol de trabajo; propuso restaurar archivos y borrar únicamente los creados por ella, sin mover `HEAD`.
 
-**Qué propuso.** Router hash con `#/...`, una `class ApexRouter` con tabla de rutas, `parsear()`, guards, ciclo de vida y 404; una `class ApexApp`/store con estado en memoria; sesión unificada en `localStorage`; detalle como ruta en vez de modal; filtros en la query; `AbortController` por vista; circuitos como colección de `json/db.json`; y arreglo del login.
+## 2. Primer resultado
 
-**Qué cambié yo y por qué.**
+2026-12-14 · Hito 4 · Primer resultado  
+Afri eligió implementar en el primer trozo el router hash con un único `index.html` y migrar ya las vistas reales de pilotos y escuderías (listado, filtro/búsqueda y detalle) dentro de la SPA. Consideró empezar con vistas de prueba o usar History API. Descartó las vistas de prueba porque quería ver valor real pronto y descartó History API porque al recargar/pegar rutas en servidor estático necesita configuración extra.  
+Ayuda de la IA: comparó ventaja y coste de las tres opciones y señaló el riesgo de mezclar errores de router y de datos en un mismo trozo.
 
-- **Acepté el router hash** pero no History API: el proyecto se sirve con servidor estático y `#/ruta` se puede pegar y recargar sin configurar rewrites.
-- **Acepté el `AbortController` por vista**, pero lo apliqué a los listeners de cada `mount()`; el listener de `hashchange` vive en el router y se quita con `destroy()`.
-- **Acepté unificar la sesión** en `localStorage` con migración única del `sessionStorage` antiguo: antes había dos claves con el mismo nombre y el guard podía no coincidir con la vista.
-- **Rechacé el `passwordHash` con Web Crypto** que proponía el agente. El Hito 3 es una API falsa: el registro guarda la contraseña tal cual en json-server y ya había usuarios creados. Meter hashing ahora habría roto el login existente. Mantuve el login simulado (usuario + contraseña contra la API) y lo documenté.
-- **Corregí un bug que el agente señaló y yo confirmé leyendo `app.js`**: el login leía `form.email`, campo que no existe en `#form-login` (solo tiene usuario y contraseña). Ahora valida usuario + contraseña y guarda la sesión con los datos devueltos por la API.
-- **Corregí `npm run api`**: apuntaba al `db.json` raíz (el ejemplo dummy con `posts`), no al `json/db.json` con pilotos, escuderías y usuarios.
-- **Añadí la colección `circuitos`**: `circuitos.html` estaba vacío y no cumplía "todas las vistas implementadas".
-- **Encontré y arreglé un fallo propio durante la verificación**: `parsear()` asignaba los parámetros con el índice de todas las segmentos (`['pilotos', ':id']`) en vez de solo los dinámicos, y `#/pilotos/7` daba `id: 'undefined'`. Lo detecté con un arnés del router y lo corregí filtrando `parte.startsWith(':')`.
+## 3. Vistas públicas y API
 
-**Resultado verificado.** `npm run lint` sin errores; router probado con query, parámetros, guard y 404; CRUD y login simulado probados contra json-server.
+2026-12-14 · Hito 4 · Vistas públicas y API  
+Afri eligió la opción 3: integrar `circuitos` y `academy` en la SPA y corregir el desajuste de la API antes de integrar formularios y sesión, para completar la navegación pública y dejar el arranque reproducible. Para `circuitos`, decidió añadir una colección en `json/db.json` servida por la API, con la misma estructura que pilotos y escuderías, para mantener coherencia y reutilizar `almacen.js`. Consideró integrar antes formularios/sesión o no tocar la API.  
+Ayuda de la IA: señaló el bloqueo de `npm run api` (apuntaba a `db.json` raíz) y propuso la opción combinada.
 
-## 2. Características de orientación a objetos reconocidas al escribir la clase
+## 4. Sesión y guards
 
-La clase `ApexRouter` (`js/router.js`) usa:
+2026-12-14 · Hito 4 · Sesión y guards  
+Afri eligió la opción 2: implementar primero login, cierre de sesión y guards en la SPA (sin migrar aún registro/contacto/usuarios/mensajes completos), para comprobar con un trozo pequeño que el acceso depende del estado de sesión.  
+Ayuda de la IA: propuso dividir el área de usuarios en dos trozos para reducir riesgo.
 
-- **Encapsulación**: estado privado de la navegación (`outlet`, `rutas`, `actual`, `controlador`, `vista`) accesible solo desde métodos públicos (`start`, `navegar`, `resolve`, `destroy`).
-- **Constructor y campos de instancia**: `constructor({ outlet, rutas, sesion, notFound })` inicializa cada router; `this.rutas` se construye en `registrarRutas()`.
-- **Métodos públicos y privados por convención**: `parsear()`, `crearContexto()` y `limpiarVista()` son métodos internos de apoyo (el agente propuso `#limpiarVista` con sintaxis privada; decidí dejarlo como método normal para mantener la clase legible y fácil de depurar en clase); `destroy()` libera el listener y aborta la vista actual.
-- **Composición**: el router no extiende nada; recibe la sesión y el outlet por inyección. `ApexStore` es otra clase con `cargar`, `invalidar` y `suscribir`, y `app.js` compone router + store + módulo de sesión.
-- **Polimorfismo estructural**: cada vista es un objeto con la misma interfaz `{ html, mount, destroy }`. El router no necesita saber si muestra pilotos, login o 404; llama a los mismos métodos.
-- **Gestión de ciclo de vida**: `limpiarVista()` llama a `destroy()` de la vista y aborta su `AbortController` antes de montar la siguiente, evitando listeners huérfanos.
-- **Métodos ligados al contexto**: `this.resolve = this.resolve.bind(this)` permite pasar el método directamente como callback de `hashchange` sin perder `this`.
+## 5. Cierre SPA
+
+2026-12-14 · Hito 4 · Cierre SPA  
+Afri eligió cerrar el Hito 4 en un solo trozo: migrar registro/contacto/usuarios/mensajes a la SPA, proteger usuarios/mensajes con guards, completar README/DECISIONES y dejar lint pasando.  
+Ayuda de la IA: agrupó el trabajo restante para reducir turnos manteniendo la aprobación previa.
+
+## 6. Paso con el agente y OOP
+
+2026-12-14 · Hito 4 · Uso del agente y clase  
+Afri pidió rehacer el Hito 4 desde su estado previo y seguir metodo-dawfs (decisiones por turno, plan aprobado antes de editar). La IA propuso la arquitectura (router hash, vistas por módulo, guards) y generó código de cada trozo aprobado; Afri revisó, corrigió el rumbo (restaurar su estado sin tocar git) y aprobó cada plan. Se cambió: restauración del punto de partida, router hash real, migración de vistas, sesión/guards y cierre de docs/lint. Motivo: cumplir el hito con trazabilidad y poder defenderlo.
+
+Características de POO reconocidas en `js/router.js` (`class ApexRouter`):
+- **Clase/instancia**: `new ApexRouter(...)` crea el router de la app.
+- **Encapsulación/estado**: propiedades (`rutas`, `outlet`, `sesion`, `vistaActual`) guardan estado interno.
+- **Constructor**: inicializa dependencias y registra rutas.
+- **Métodos de instancia**: `registrarRutas`, `start`, `navegar`, `parsear`, `resolver` definen comportamiento.
+- **Abstracción/polimorfismo por contrato**: cada vista expone `{ html, mount, destroy }`; el router las trata igual sin conocer su detalle.

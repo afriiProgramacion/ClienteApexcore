@@ -77,7 +77,7 @@ export function pintarPerfil(router) {
     boton.addEventListener('click', () => {
       cerrarSesion();
       pintarPerfil(router);
-      if (['/usuarios', '/mensajes'].some((ruta) =>
+      if (['/usuarios', '/mensajes', '/perfil'].some((ruta) =>
         (window.location.hash || '').startsWith(`#${ruta}`)
       )) {
         router.navegar('/login');

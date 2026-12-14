@@ -1,16 +1,12 @@
-export function vistaNoEncontrado() {
+export function vistaNoEncontrada({ path }) {
   return {
     html: `
-      <main class="main-content" id="contenido">
-        <section class="page-intro">
-          <span class="eyebrow">ERROR 404</span>
-          <h1>Esta página no existe</h1>
-          <p>La ruta que has solicitado no está en ApexCore.</p>
-          <a href="#/" class="btn btn-secondary">Volver al inicio</a>
-        </section>
-      </main>
-    `,
-    mount() {},
-    destroy() {}
+      <section class="page-intro">
+        <span class="eyebrow">404</span>
+        <h1>Ruta no encontrada</h1>
+        <p>No existe ninguna vista para <code>${path || ''}</code>.</p>
+        <p><a href="#/" class="btn-volver">Ir al inicio</a></p>
+      </section>
+    `
   };
 }

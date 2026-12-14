@@ -1,86 +1,41 @@
-import { plantillaUsuarios, plantillaDialogo } from '../plantillas.js';
-import { $, limpiarEstado, mostrarEstado } from '../formularios.js';
-import { borrar, obtenerPorId } from '../almacen.js';
+import { obtenerTodos, borrar } from '../almacen.js';
 
-export function vistaUsuarios(router, store) {
+function esc(t) { return String(t ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'); }
+
+export function vistaUsuarios() {
   return {
-    html: `${plantillaUsuarios()}${plantillaDialogo()}`,
-    async mount(ctx) {
-      const tbody = $('#tabla-usuarios tbody');
-      const sinUsuarios = $('#sin-usuarios');
-      const estado = $('#estado-usuarios');
-      const dialogo = $('#dialog-confirmar');
-      const signal = ctx.signal;
-      let idABorrar = null;
-
-      try {
-        mostrarEstado(estado, 'Cargando usuarios...');
-        const usuarios = await store.cargar('usuarios');
-        limpiarEstado(estado);
-        tbody.replaceChildren();
-        sinUsuarios.hidden = usuarios.length > 0;
-
-        usuarios.forEach((usuario) => {
-          const fila = document.createElement('tr');
-          ['usuario', 'email', 'nacimiento'].forEach((clave) => {
-            const celda = document.createElement('td');
-            celda.textContent = usuario[clave] ?? '';
-            fila.append(celda);
-          });
-
-          const acciones = document.createElement('td');
-          const editar = document.createElement('button');
-          editar.type = 'button';
-          editar.className = 'editar';
-          editar.textContent = 'Editar';
-          editar.addEventListener('click', async () => {
-            try {
-              const datos = await obtenerPorId('usuarios', usuario.id);
-              router.navegar(`/registro?editar=${datos.id}`);
-            } catch (error) {
-              console.error('No se ha podido obtener el usuario:', error);
-            }
-          }, { signal });
-          acciones.append(editar);
-
-          const borrarBoton = document.createElement('button');
-          borrarBoton.type = 'button';
-          borrarBoton.className = 'borrar';
-          borrarBoton.textContent = 'Borrar';
-          borrarBoton.addEventListener('click', () => {
-            idABorrar = usuario.id;
-            dialogo.showModal();
-          }, { signal });
-          acciones.append(borrarBoton);
-
-          fila.append(acciones);
-          tbody.append(fila);
-        });
-      } catch (error) {
-        mostrarEstado(estado, 'No se han podido cargar los usuarios. Comprueba que el servidor está activo.', 'error');
-        console.error(error);
-      }
-
-      $('#btn-confirmar-si')?.addEventListener('click', async () => {
-        if (!idABorrar) return;
+    html: `
+      <section class="page-intro"><span class="eyebrow">ZONA PROTEGIDA</span><h1>Usuarios <span>registrados</span></h1><p>Listado de usuarios de la comunidad.</p></section>
+      <section class="vista activa" id="vista-usuarios">
+        <div id="estado-usuarios" aria-live="polite"></div>
+        <table id="tabla-usuarios"><thead><tr><th>Usuario</th><th>Email</th><th>Nacimiento</th><th>Acciones</th></tr></thead><tbody></tbody></table>
+        <p id="sin-usuarios" hidden>Todavía no hay usuarios registrados en ApexCore.</p>
+      </section>`,
+    async mount() {
+      const tbody = document.querySelector('#tabla-usuarios tbody');
+      const estado = document.getElementById('estado-usuarios');
+      const sin = document.getElementById('sin-usuarios');
+      async function cargar() {
         try {
-          await borrar('usuarios', idABorrar);
-          store.invalidar('usuarios');
-          await router.resolve();
-        } catch (error) {
-          console.error('No se ha podido eliminar el usuario:', error);
-        } finally {
-          dialogo.close();
-          idABorrar = null;
-        }
-      }, { signal });
-
-      $('#btn-confirmar-no')?.addEventListener('click', () => {
-        dialogo.close();
-        idABorrar = null;
-      }, { signal });
-
-    },
-    destroy() {}
+          const usuarios = await obtenerTodos('usuarios');
+          tbody.innerHTML = '';
+          sin.hidden = usuarios.length > 0;
+          usuarios.forEach((u) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${esc(u.usuario)}</td><td>${esc(u.email)}</td><td>${esc(u.nacimiento || '-')}</td>
+              <td><button type="button" class="borrar" data-id="${esc(u.id)}">Borrar</button></td>`;
+            tbody.appendChild(tr);
+          });
+        } catch (e) { estado.textContent = `Error al cargar usuarios: ${e.message}`; }
+      }
+      tbody.addEventListener('click', async (e) => {
+        const btn = e.target.closest('button.borrar');
+        if (!btn) return;
+        if (!confirm('¿Eliminar este usuario?')) return;
+        try { await borrar('usuarios', btn.dataset.id); await cargar(); }
+        catch (err) { estado.textContent = `No se pudo borrar: ${err.message}`; }
+      });
+      await cargar();
+    }
   };
 }

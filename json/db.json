@@ -178,68 +178,80 @@
       "color": "#B6BABD"
     }
   ],
+  "usuarios": [],
+  "mensajes": [],
   "circuitos": [
     {
-      "id": "monza",
-      "nombre": "Autodromo Nazionale Monza",
-      "pais": "Italia",
-      "localidad": "Monza",
-      "longitud": 5.793,
-      "vueltas": 53,
-      "color": "#ED1131",
-      "descripcion": "El templo de la velocidad, conocido como el circuito de la velocidad pura."
+      "id": "bahrain",
+      "nombre": "Bahrain International Circuit",
+      "pais": "Baréin",
+      "localidad": "Sakhir",
+      "vueltas": 57,
+      "longitudKm": 5.412,
+      "curvas": 15
     },
     {
-      "id": "montecarlo",
-      "nombre": "Circuit de Monaco",
-      "pais": "Mónaco",
-      "localidad": "Montecarlo",
-      "longitud": 3.337,
-      "vueltas": 78,
-      "color": "#2878ff",
-      "descripcion": "Un trazado urbano estrecho donde cada milímetro cuenta."
+      "id": "jeddah",
+      "nombre": "Jeddah Corniche Circuit",
+      "pais": "Arabia Saudí",
+      "localidad": "Yeda",
+      "vueltas": 50,
+      "longitudKm": 6.174,
+      "curvas": 27
     },
     {
-      "id": "silverstone",
-      "nombre": "Silverstone Circuit",
-      "pais": "Reino Unido",
-      "localidad": "Silverstone",
-      "longitud": 5.891,
-      "vueltas": 52,
-      "color": "#00D7B6",
-      "descripcion": "La casa de la Fórmula 1, con curvas rápidas e icónicas como Abbey."
+      "id": "australia",
+      "nombre": "Albert Park Circuit",
+      "pais": "Australia",
+      "localidad": "Melbourne",
+      "vueltas": 58,
+      "longitudKm": 5.278,
+      "curvas": 14
     },
     {
-      "id": "spa",
-      "nombre": "Circuit de Spa-Francorchamps",
-      "pais": "Bélgica",
-      "localidad": "Spa",
-      "longitud": 7.004,
-      "vueltas": 44,
-      "color": "#229971",
-      "descripcion": "El trazado más largo del calendario, famoso por Eau Rouge."
-    },
-    {
-      "id": "barcelona",
-      "nombre": "Circuit de Barcelona-Catalunya",
-      "pais": "España",
-      "localidad": "Montmeló",
-      "longitud": 4.657,
-      "vueltas": 66,
-      "color": "#F47600",
-      "descripcion": "Un circuito completo que exige equilibrio entre carga aerodinámica y tracción."
-    },
-    {
-      "id": "suzuka",
+      "id": "japon",
       "nombre": "Suzuka International Racing Course",
       "pais": "Japón",
       "localidad": "Suzuka",
-      "longitud": 5.807,
       "vueltas": 53,
-      "color": "#F50537",
-      "descripcion": "El único circuito en forma de ocho del mundial y uno de los favoritos de los pilotos."
+      "longitudKm": 5.807,
+      "curvas": 18
+    },
+    {
+      "id": "miami",
+      "nombre": "Miami International Autodrome",
+      "pais": "Estados Unidos",
+      "localidad": "Miami",
+      "vueltas": 57,
+      "longitudKm": 5.412,
+      "curvas": 19
+    },
+    {
+      "id": "imola",
+      "nombre": "Autodromo Enzo e Dino Ferrari",
+      "pais": "Italia",
+      "localidad": "Imola",
+      "vueltas": 63,
+      "longitudKm": 4.909,
+      "curvas": 19
+    },
+    {
+      "id": "monaco",
+      "nombre": "Circuit de Monaco",
+      "pais": "Mónaco",
+      "localidad": "Montecarlo",
+      "vueltas": 78,
+      "longitudKm": 3.337,
+      "curvas": 19
+    },
+    {
+      "id": "espana",
+      "nombre": "Circuit de Barcelona-Catalunya",
+      "pais": "España",
+      "localidad": "Montmeló",
+      "vueltas": 66,
+      "longitudKm": 4.657,
+      "curvas": 14
     }
-  ],
-  "usuarios": [],
-  "mensajes": []
+  ]
 }

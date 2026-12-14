@@ -5,8 +5,8 @@
   "main": "index.js",
   "scripts": {
     "api": "json-server --watch json/db.json --port 3000",
-    "dev": "npx serve . -l 5173",
-    "lint": "eslint ."
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "npx --yes eslint@9 -c eslint.config.js \"js/**/*.js\""
   },
   "type": "module",
   "repository": {
@@ -19,8 +19,6 @@
   },
   "homepage": "https://github.com/afriiProgramacion/Client#readme",
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.17.0",
     "json-server": "^0.17.4"
   }
 }

@@ -1,31 +1,23 @@
-import js from '@eslint/js';
-
 export default [
   {
-    ignores: ['node_modules/**', '.opencode/**', 'cliente-apexcore/**']
-  },
-  js.configs.recommended,
-  {
-    files: ['js/**/*.js', 'eslint.config.js'],
+    files: ["js/**/*.js"],
     languageOptions: {
-      ecmaVersion: 2022,
-      sourceType: 'module',
+      ecmaVersion: "latest",
+      sourceType: "module",
       globals: {
-        window: 'readonly',
-        document: 'readonly',
-        localStorage: 'readonly',
-        sessionStorage: 'readonly',
-        fetch: 'readonly',
-        URLSearchParams: 'readonly',
-        AbortController: 'readonly',
-        CustomEvent: 'readonly',
-        requestAnimationFrame: 'readonly',
-        setTimeout: 'readonly',
-        console: 'readonly'
+        window: "readonly",
+        document: "readonly",
+        localStorage: "readonly",
+        sessionStorage: "readonly",
+        CustomEvent: "readonly",
+        URLSearchParams: "readonly",
+        fetch: "readonly",
+        console: "readonly",
+        setTimeout: "readonly"
       }
     },
     rules: {
-      'no-unused-vars': ['error', { argsIgnorePattern: '^_' }]
+      "no-unused-vars": ["error", { "argsIgnorePattern": "^_" }]
     }
   }
 ];

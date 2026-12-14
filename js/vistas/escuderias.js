@@ -1,75 +1,88 @@
-import { escaparHTML } from '../ui.js';
+import { obtenerTodos } from '../almacen.js';
 
-export function vistaEscuderias(router, store) {
+function escapar(texto) {
+  return String(texto ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+export function vistaEscuderias({ router }) {
   return {
     html: `
-      <main class="main-content" id="contenido">
-        <section class="page-intro">
-          <span class="eyebrow">TEMPORADA 2026</span>
-          <h1>Escuderías del <span>mundial</span></h1>
-          <p>Los equipos que compiten por el título, sus colores y sus pilotos.</p>
-        </section>
-        <section class="escuderias-section">
-          <div class="section-heading"><h2>Los equipos</h2><span>F1 / 2026</span></div>
-          <div id="contenedor-escuderias" class="escuderias-grid"></div>
-        </section>
-      </main>
+      <section class="page-intro">
+        <span class="eyebrow">TEMPORADA 2026</span>
+        <h1>Escuderías del <span>mundial</span></h1>
+        <p>Conoce a los equipos que compiten por el título.</p>
+      </section>
+      <section class="escuderias-section">
+        <div class="section-heading"><h2>Los equipos</h2><span>F1 / 2026</span></div>
+        <div id="contenedor-escuderias" class="escuderias-grid"></div>
+        <p id="estado-escuderias" class="error" aria-live="polite"></p>
+      </section>
     `,
-    async mount(ctx) {
-      const contenedor = document.querySelector('#contenedor-escuderias');
+    async mount() {
+      const contenedor = document.getElementById('contenedor-escuderias');
+      const estado = document.getElementById('estado-escuderias');
       try {
-        const escuderias = await store.cargar('escuderias');
-
+        const escuderias = await obtenerTodos('escuderias');
+        contenedor.innerHTML = '';
         escuderias.forEach((escuderia) => {
-          const tarjeta = document.createElement('div');
-          tarjeta.className = 'escuderia';
-          if (escuderia.color) tarjeta.style.borderTopColor = escuderia.color;
-          tarjeta.innerHTML = `<h2>${escaparHTML(escuderia.nombre)}</h2><p>Color: ${escaparHTML(escuderia.color)}</p>`;
-          tarjeta.addEventListener('click', () => {
-            router.navegar(`/escuderias/${escuderia.id}`);
-          }, { signal: ctx.signal });
-          contenedor.append(tarjeta);
+          const card = document.createElement('article');
+          card.className = 'escuderia';
+          card.tabIndex = 0;
+          if (escuderia.color) card.style.borderTopColor = escuderia.color;
+          card.innerHTML = `
+            <h2>${escapar(escuderia.nombre)}</h2>
+            <p>Color: ${escapar(escuderia.color)}</p>
+          `;
+          const abrir = () => router.navegar(`/escuderias/${escuderia.id}`);
+          card.addEventListener('click', abrir);
+          card.addEventListener('keydown', (e) => { if (e.key === 'Enter') abrir(); });
+          contenedor.appendChild(card);
         });
       } catch (error) {
-        contenedor.innerHTML = `<p class="error">Error al cargar escuderías: ${escaparHTML(error.message)}. ¿Está el servidor corriendo? (npm run api)</p>`;
+        estado.textContent = `Error al cargar escuderías: ${error.message}. ¿Está el servidor corriendo? (npm run api)`;
       }
-    },
-    destroy() {}
+    }
   };
 }
 
-export function vistaDetalleEscuderia(router, store) {
+export function vistaDetalleEscuderia({ params }) {
   return {
-    html: `<main class="main-content" id="contenido"><p>Cargando ficha…</p></main>`,
-    async mount(ctx) {
-      const outlet = document.querySelector('#contenido');
+    html: `
+      <section class="page-intro">
+        <a href="#/escuderias" class="btn-volver">← Volver a escuderías</a>
+        <p id="estado-detalle">Cargando escudería...</p>
+      </section>
+      <section id="detalle-escuderia" class="detalle-escuderia"></section>
+    `,
+    async mount() {
+      const estado = document.getElementById('estado-detalle');
+      const detalle = document.getElementById('detalle-escuderia');
       try {
-        const escuderias = await store.cargar('escuderias');
-        const pilotos = await store.cargar('pilotos');
-        const escuderia = escuderias.find((e) => e.id === ctx.params.id);
-
+        const [escuderias, pilotos] = await Promise.all([
+          obtenerTodos('escuderias'),
+          obtenerTodos('pilotos')
+        ]);
+        const escuderia = escuderias.find((e) => String(e.id) === String(params.id));
         if (!escuderia) {
-          outlet.innerHTML = `<section class="page-intro"><h1>Escudería no encontrada</h1><a href="#/escuderias" class="btn btn-secondary">Volver a escuderías</a></section>`;
+          estado.textContent = 'Escudería no encontrada.';
           return;
         }
-
-        const nombres = pilotos
-          .filter((p) => p.escuderiaId === escuderia.id)
-          .map((p) => p.nombre);
-
-        outlet.innerHTML = `
-          <section class="page-intro">
-            <span class="eyebrow">FICHA DEL EQUIPO</span>
-            <h1>${escaparHTML(escuderia.nombre)}</h1>
-            <p><strong>Color:</strong> ${escaparHTML(escuderia.color)}</p>
-            <p><strong>Pilotos:</strong> ${escaparHTML(nombres.join(', ') || '—')}</p>
-            <a href="#/escuderias" class="btn btn-secondary">Volver a escuderías</a>
-          </section>
+        const pilotosEsc = pilotos.filter((p) => p.escuderiaId === escuderia.id);
+        estado.textContent = '';
+        detalle.innerHTML = `
+          <article class="escuderia" style="border-top-color:${escapar(escuderia.color || '#e63946')}">
+            <h2>${escapar(escuderia.nombre)}</h2>
+            <p><strong>Color:</strong> ${escapar(escuderia.color)}</p>
+            <p><strong>Pilotos:</strong> ${escapar(pilotosEsc.map((p) => p.nombre).join(', ') || '—')}</p>
+          </article>
         `;
       } catch (error) {
-        outlet.innerHTML = `<p class="error">No se ha podido cargar la ficha: ${escaparHTML(error.message)}</p>`;
+        estado.innerHTML = `<span class="error">Error al cargar la escudería: ${escapar(error.message)}.</span>`;
       }
-    },
-    destroy() {}
+    }
   };
 }
