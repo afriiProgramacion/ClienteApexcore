@@ -2,12 +2,43 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=index.html#/academy">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ApexCore | Academy</title>
-  <link rel="canonical" href="index.html#/academy">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <p>Esta sección ahora forma parte de la SPA. <a href="index.html#/academy">Continuar en ApexCore</a>.</p>
-  <script>location.replace('index.html#/academy');</script>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header"><a class="sidebar-logo" href="index.html">Apex<span>Core</span></a></div>
+    <nav class="sidebar-nav" aria-label="Navegación principal"><ul class="nav-list">
+        <li><a class="nav-item" href="index.html">Inicio</a></li>
+        <li><a class="nav-item" href="pilotos.html">Pilotos</a></li>
+        <li><a class="nav-item" href="escuderias.html">Escuderías</a></li>
+        <li><a class="nav-item" href="circuitos.html">Circuitos</a></li>
+        <li><a class="nav-item active" href="academy.html" aria-current="page">Academy</a></li>
+        <li><a class="nav-item" href="formulario.html">Área de usuarios</a></li>
+    </ul></nav>
+    <div class="sidebar-footer"><div class="perfil-sesion" data-perfil-sesion></div></div>
+  </aside>
+  <main class="main-content">
+    <div class="top-header"><button class="btn btn-secondary" type="button" id="menu-apex" aria-controls="sidebar" aria-expanded="false">Menú</button><span>ApexCore</span></div>
+    <div class="content-wrapper">
+      <section class="page-header"><h1 class="page-title">ApexCore <span>Academy</span></h1><p class="page-description">Aprende los fundamentos de la Fórmula 1.</p></section>
+      <section class="academy-grid">
+        <article class="academy-card"><div class="academy-card-header"><h2>Reglamento</h2></div><div class="academy-card-body"><p>Conoce las reglas básicas de las carreras.</p></div></article>
+        <article class="academy-card"><div class="academy-card-header"><h2>Monoplazas</h2></div><div class="academy-card-body"><p>Descubre cómo funcionan los coches de Fórmula 1.</p></div></article>
+        <article class="academy-card"><div class="academy-card-header"><h2>Estrategia</h2></div><div class="academy-card-body"><p>Aprende sobre neumáticos, paradas y gestión de carrera.</p></div></article>
+      </section>
+    </div>
+    <footer class="footer"><p>&copy; 2026 ApexCore. Plataforma independiente de Fórmula 1.</p></footer>
+  </main>
+  <script type="module" src="js/sesion.js"></script>
+  
+  <script>
+    const menu = document.getElementById('menu-apex');
+    menu.addEventListener('click', () => {
+      const abierto = document.getElementById('sidebar').classList.toggle('open');
+      menu.setAttribute('aria-expanded', String(abierto));
+    });
+  </script>
 </body>
 </html>

@@ -1,13 +1,301 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=index.html#/registro">
-  <title>ApexCore | Área de usuarios</title>
-  <link rel="canonical" href="index.html#/registro">
-</head>
-<body>
-  <p>Esta sección ahora forma parte de la SPA. <a href="index.html#/registro">Continuar en ApexCore</a>.</p>
-  <script>location.replace('index.html#/registro');</script>
-</body>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   ApexCore | Área de usuarios
+  </title>
+  <link href="css/formulario.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <h1>
+    <a href="index.html">
+     ApexCore
+    </a>
+   </h1>
+   <nav>
+    <button data-vista="registro" type="button">
+     Registro
+    </button>
+    <button data-vista="contacto" type="button">
+     Contacto
+    </button>
+    <button data-vista="usuarios" type="button">
+     Usuarios
+    </button>
+    <button data-vista="mensajes" type="button">
+     Mensajes
+    </button>
+   </nav>
+   <div class="sesion">
+    <span id="nombre-usuario">
+    </span>
+    <button hidden="" id="btn-cerrar-sesion" type="button">
+     Cerrar sesión
+    </button>
+   </div>
+  </header>
+  <main>
+   <section class="vista activa" id="vista-registro">
+    <h2>
+     Únete a ApexCore
+    </h2>
+    <p>
+     Crea tu cuenta y forma parte de nuestra comunidad de Fórmula 1.
+    </p>
+    <div id="estado-registro">
+    </div>
+    <form id="form-registro" novalidate="">
+     <div class="campo">
+      <label for="reg-usuario">
+       Nombre de usuario *
+      </label>
+      <input autocomplete="username" id="reg-usuario" maxlength="30" minlength="2" name="usuario" placeholder="Tu nombre de usuario" required="" type="text"/>
+      <span aria-live="polite" class="error" id="err-reg-usuario">
+      </span>
+     </div>
+     <div class="campo">
+      <label for="reg-email">
+       Correo electrónico *
+      </label>
+      <input autocomplete="email" id="reg-email" maxlength="100" name="email" placeholder="usuario@correo.com" required="" type="email"/>
+      <span aria-live="polite" class="error" id="err-reg-email">
+      </span>
+     </div>
+     <div class="campo">
+      <label for="reg-password">
+       Contraseña *
+      </label>
+      <input autocomplete="new-password" id="reg-password" maxlength="50" minlength="8" name="password" placeholder="Mínimo 8 caracteres" required="" type="password"/>
+      <span aria-live="polite" class="error" id="err-reg-password">
+      </span>
+     </div>
+     <div class="campo">
+      <label for="reg-repetir">
+       Repetir contraseña *
+      </label>
+      <input autocomplete="new-password" id="reg-repetir" name="repetir" placeholder="Repite tu contraseña" required="" type="password"/>
+      <span aria-live="polite" class="error" id="err-reg-repetir">
+      </span>
+     </div>
+     <div class="campo">
+      <label for="reg-nacimiento">
+       Fecha de nacimiento *
+      </label>
+      <input autocomplete="bday" id="reg-nacimiento" name="nacimiento" placeholder="" required="" type="date"/>
+      <span aria-live="polite" class="error" id="err-reg-nacimiento">
+      </span>
+     </div>
+     <div class="campo checkbox">
+      <input id="reg-terminos" name="terminos" required="" type="checkbox"/>
+      <label for="reg-terminos">
+       Acepto las condiciones de uso de ApexCore *
+      </label>
+      <span aria-live="polite" class="error" id="err-reg-terminos">
+      </span>
+     </div>
+     <input id="reg-id" name="id" type="hidden"/>
+     <div class="acciones">
+      <button type="submit">
+       Crear cuenta
+      </button>
+      <button hidden="" id="btn-cancelar-edicion" type="button">
+       Cancelar
+      </button>
+     </div>
+    </form>
+    <form id="form-login" novalidate="">
+     <h2>
+      Iniciar sesión
+     </h2>
+     <p>
+      ¿Ya tienes una cuenta en ApexCore?
+     </p>
+     <div class="campo">
+      <label for="login-usuario">
+       Nombre de usuario *
+      </label>
+      <input autocomplete="username" id="login-usuario" name="usuario" placeholder="" required="" type="text"/>
+      <span aria-live="polite" class="error" id="err-login-usuario">
+      </span>
+     </div>
+     <div class="campo">
+      <label for="login-password">
+       Contraseña *
+      </label>
+      <input autocomplete="current-password" id="login-password" name="password" placeholder="" required="" type="password"/>
+      <span aria-live="polite" class="error" id="err-login-password">
+      </span>
+     </div>
+     <span aria-live="polite" class="error" id="login-error">
+     </span>
+     <div class="acciones">
+      <button type="submit">
+       Iniciar sesión
+      </button>
+     </div>
+    </form>
+   </section>
+   <section class="vista" id="vista-contacto">
+    <h2>
+     Contacta con ApexCore
+    </h2>
+    <p>
+     Envíanos tus dudas, sugerencias o problemas con la plataforma.
+    </p>
+    <div id="estado-contacto">
+    </div>
+    <form id="form-contacto" novalidate="">
+     <div class="campo">
+      <label for="con-nombre">
+       Nombre *
+      </label>
+      <input autocomplete="name" id="con-nombre" maxlength="50" minlength="2" name="nombre" placeholder="" required="" type="text"/>
+      <span aria-live="polite" class="error" id="err-con-nombre">
+      </span>
+     </div>
+     <div class="campo">
+      <label for="con-email">
+       Correo electrónico *
+      </label>
+      <input autocomplete="email" id="con-email" maxlength="100" name="email" placeholder="" required="" type="email"/>
+      <span aria-live="polite" class="error" id="err-con-email">
+      </span>
+     </div>
+     <div class="campo">
+      <label for="con-telefono">
+       Teléfono
+      </label>
+      <input autocomplete="tel" id="con-telefono" maxlength="20" name="telefono" placeholder="" type="tel"/>
+      <span aria-live="polite" class="error" id="err-con-telefono">
+      </span>
+     </div>
+     <div class="campo checkbox">
+      <input id="con-llamar" name="prefiereLlamada" type="checkbox"/>
+      <label for="con-llamar">
+       Prefiero que contactéis conmigo por teléfono
+      </label>
+      <span aria-live="polite" class="error" id="err-con-llamar">
+      </span>
+     </div>
+     <div class="campo">
+      <label for="con-motivo">
+       Motivo *
+      </label>
+      <select id="con-motivo" name="motivo" required="">
+       <option value="">
+        Selecciona un motivo
+       </option>
+       <option value="consulta">
+        Consulta sobre Fórmula 1
+       </option>
+       <option value="incidencia">
+        Problema con ApexCore
+       </option>
+       <option value="sugerencia">
+        Sugerencia para ApexCore
+       </option>
+       <option value="otro">
+        Otro
+       </option>
+      </select>
+      <span aria-live="polite" class="error" id="err-con-motivo">
+      </span>
+     </div>
+     <div class="campo">
+      <label for="con-mensaje">
+       Mensaje *
+      </label>
+      <textarea id="con-mensaje" maxlength="500" minlength="10" name="mensaje" placeholder="Cuéntanos en qué podemos ayudarte..." required="" rows="5"></textarea>
+      <div class="contador">
+       <span id="contador-mensaje">
+        0
+       </span>
+       /500 caracteres
+      </div>
+      <span aria-live="polite" class="error" id="err-con-mensaje">
+      </span>
+     </div>
+     <div class="acciones">
+      <button type="submit">
+       Enviar mensaje
+      </button>
+     </div>
+    </form>
+   </section>
+   <section class="vista" id="vista-usuarios">
+    <h2>
+     Usuarios de ApexCore
+    </h2>
+    <p>
+     Gestiona los usuarios registrados en la plataforma.
+    </p>
+    <div id="estado-usuarios">
+    </div>
+    <table id="tabla-usuarios">
+     <thead>
+      <tr>
+       <th scope="col">
+        Usuario
+       </th>
+       <th scope="col">
+        Correo electrónico
+       </th>
+       <th scope="col">
+        Fecha de nacimiento
+       </th>
+       <th scope="col">
+        Acciones
+       </th>
+      </tr>
+     </thead>
+     <tbody>
+     </tbody>
+    </table>
+    <p hidden="" id="sin-usuarios">
+     Todavía no hay usuarios registrados en ApexCore.
+    </p>
+   </section>
+   <section class="vista" id="vista-mensajes">
+    <h2>
+     Mensajes recibidos
+    </h2>
+    <div id="estado-mensajes">
+    </div>
+    <ul id="lista-mensajes">
+    </ul>
+    <p hidden="" id="sin-mensajes">
+     Todavía no hay mensajes.
+    </p>
+   </section>
+  </main>
+  <dialog id="dialog-confirmar">
+   <h2>
+    Confirmar eliminación
+   </h2>
+   <p>
+    ¿Estás seguro de que quieres eliminar este registro?
+   </p>
+   <menu>
+    <button id="btn-confirmar-si" type="button">
+     Eliminar
+    </button>
+    <button id="btn-confirmar-no" type="button">
+     Cancelar
+    </button>
+   </menu>
+  </dialog>
+  <footer>
+   <p>
+    © 2026 ApexCore. Todos los derechos reservados.
+   </p>
+   <p>
+    Plataforma independiente dedicada a la Fórmula 1.
+   </p>
+  </footer>
+  <script src="js/app.js" type="module">
+  </script>
+ </body>
 </html>

@@ -1,13 +1,92 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=index.html#/escuderias">
-  <title>ApexCore | Escuderías</title>
-  <link rel="canonical" href="index.html#/escuderias">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explora las escuderías del Mundial de Fórmula 1 en ApexCore.">
+    <title>ApexCore | Escuderías</title>
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-  <p>Esta sección ahora forma parte de la SPA. <a href="index.html#/escuderias">Continuar en ApexCore</a>.</p>
-  <script>location.replace('index.html#/escuderias');</script>
+
+    <!-- HEADER -->
+    <header class="header">
+        <nav class="navbar" aria-label="Navegación principal">
+
+            <a href="index.html" class="logo">
+                APEX<span>CORE</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="pilotos.html">Pilotos</a></li>
+                <li><a href="escuderias.html" class="active">Escuderías</a></li>
+                <li><a href="circuitos.html">Circuitos</a></li>
+                <li><a href="academy.html">Academy</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- INTRODUCCIÓN -->
+        <section class="page-intro">
+
+            <span class="eyebrow">TEMPORADA 2026</span>
+
+            <h1>Escuderías del <span>mundial</span></h1>
+
+            <p>
+                Conoce a los equipos que compiten por el título.
+                Sus colores, sus pilotos y su identidad en la parrilla.
+            </p>
+
+        </section>
+
+
+        <!-- LISTADO DE ESCUDERÍAS -->
+        <section class="escuderias-section">
+
+            <div class="section-heading">
+                <h2>Los equipos</h2>
+                <span>F1 / 2026</span>
+            </div>
+
+            <div id="contenedor-escuderias" class="escuderias-grid"></div>
+
+        </section>
+
+
+        <!-- DETALLE DE LA ESCUDERÍA -->
+        <section id="detalle-escuderia" class="detalle-escuderia"></section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="index.html" class="logo">
+            APEX<span>CORE</span>
+        </a>
+
+        <p>La pasión por la Fórmula 1 empieza aquí.</p>
+
+        <span class="copyright">
+            © 2026 ApexCore. Todos los derechos reservados.
+        </span>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/ui.js"></script>
+    <script type="module" src="js/main.js"></script>
+
 </body>
 </html>
