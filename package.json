@@ -4,19 +4,23 @@
   "description": "- [x] **almacen.js**: CRUD completo sobre localStorage (usuarios y mensajes) - [x] **validacion.js**: 11 funciones de validación puras, reutilizables - [x] **Formulario Registro**: 6 campos + validaciones cruzadas (password/repetir, edad ≥ 13) - [x] **Formulario Contacto**: 6 campos + validación condicional (teléfono obligatorio si \"prefiero llamada\") - [x] **Validación en tiempo real**: blur + input en campos tocados, sin alert, con ARIA - [x] **Vista Usuarios**: tabla con delegación de eventos (editar/borrar) - [x] **Vista Mensajes**: lista con botón borrar por delegación - [x] **Confirmación borrado**: `<dialog>` nativo - [x] **Persistencia**: localStorage sobrevive a recarga - [x] **Cookie contacto**: nombre/email 1 año, rellena al cargar - [x] **Contador caracteres**: mensaje contacto (0-500) - [x] **Accesibilidad**: `novalidate`, `aria-invalid`, `aria-describedby`, foco al primer error",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "api": "json-server --watch json/db.json --port 3000",
+    "dev": "npx serve . -l 5173",
+    "lint": "eslint ."
   },
+  "type": "module",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/afriiProgramacion/Client.git"
   },
   "keywords": [],
-  "type": "commonjs",
   "bugs": {
     "url": "https://github.com/afriiProgramacion/Client/issues"
   },
   "homepage": "https://github.com/afriiProgramacion/Client#readme",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
     "json-server": "^0.17.4"
   }
 }

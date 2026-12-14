@@ -1,5 +1,5 @@
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const TELEFONO_REGEX = /^[\d\s\-+]{9,}$/;
+const TELEFONO_REGEX = /^\+?(?:\d[\s-]*){9,}$/;
 
 export function validarRequerido(valor) {
   return valor.trim() ? null : 'Este campo es obligatorio';
