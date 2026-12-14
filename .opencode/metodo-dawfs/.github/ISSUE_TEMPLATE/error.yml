@@ -1,0 +1,15 @@
+name: Error en el material
+description: Comunicar una errata o un problema
+body:
+  - type: input
+    id: pagina
+    attributes:
+      label: Página o presentación
+    validations:
+      required: true
+  - type: textarea
+    id: detalle
+    attributes:
+      label: Qué ocurre y cómo corregirlo
+    validations:
+      required: true

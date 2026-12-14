@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAWFS · Presentación del módulo — 2º DAW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --grafito:#0F172A;--grafito2:#0B1424;--grafito3:#1B2942;
+    --esm:#10B981;--teal:#0D9488;--menta:#6EE7B7;--mentaf:#E7F8F1;
+    --lienzo:#F8FAFC;--tinta:#0F172A;--gris:#64748B;--gris2:#94A3B8;--borde:#E2E8F0;
+    --ambar:#F59E0B;--ia:#7C3AED;--wow:#F43F5E;
+    --disp:'Gaz Rg',system-ui,sans-serif;--sans:'Source Sans 3',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+  }
+  html,body{margin:0;height:100%;background:#05070c;font-family:var(--sans);}
+  .deck{position:fixed;inset:0;overflow:hidden;background:#05070c;}
+  .stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;}
+  .stage>section{position:absolute;inset:0;display:none;}
+  .stage>section.active{display:block;}
+  .stage>section, .stage>section *{box-sizing:border-box;}
+  .navc{position:fixed;bottom:14px;right:18px;z-index:20;font-family:var(--mono);font-size:15px;color:#94A3B8;background:rgba(0,0,0,.45);padding:7px 13px;border-radius:9px;user-select:none;}
+  .navarrows{position:fixed;bottom:14px;left:18px;z-index:20;display:flex;gap:8px;}
+  .navarrows button{font-family:var(--mono);font-size:18px;color:#0F172A;background:#10B981;border:0;border-radius:9px;width:44px;height:38px;cursor:pointer;}
+  @media print{
+    html,body,.deck{position:static;height:auto;background:#fff;display:block;}
+    .stage{transform:none!important;width:1920px;height:1080px;}
+    .stage>section{display:block!important;position:relative;page-break-after:always;}
+    .navc,.navarrows{display:none;}
+  }
+  .slide{width:1920px;height:1080px;display:flex;flex-direction:column;overflow:hidden;}
+  .slide.light{background:var(--lienzo);color:var(--tinta);}
+  .slide.dark{background:var(--grafito);color:var(--lienzo);}
+
+  .head{display:flex;align-items:center;justify-content:space-between;padding:44px 96px 0;flex:0 0 auto;}
+  .idx{display:flex;align-items:center;gap:22px;}
+  .idx .sq{width:74px;height:74px;border-radius:16px;background:var(--esm);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:36px;color:#04231b;}
+  .idx .kick{font-family:var(--mono);font-size:27px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);}
+  .dark .idx .kick{color:var(--menta);}
+  .mern-mini{display:flex;gap:8px;}
+  .mern-mini span{width:42px;height:42px;border-radius:10px;background:var(--mentaf);border:1px solid #CDEEE0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:21px;color:var(--teal);}
+  .dark .mern-mini span{background:#12261f;border-color:#1f4034;color:var(--menta);}
+
+  .body{flex:1 1 auto;min-height:0;overflow:hidden;padding:28px 96px;display:flex;flex-direction:column;justify-content:center;}
+  .title{font-family:var(--disp);font-weight:700;font-size:88px;letter-spacing:-.02em;line-height:1.0;margin:0;}
+  .title.sm{font-size:66px;}
+  .lead{font-size:36px;color:var(--gris);margin-top:20px;max-width:1300px;line-height:1.5;}
+
+  .foot{display:flex;align-items:center;justify-content:space-between;padding:18px 96px 34px;gap:40px;flex:0 0 auto;}
+  .cells{display:flex;gap:6px;flex:1;}
+  .cells i{flex:1;height:18px;border-radius:4px;background:#E2E8F0;}
+  .dark .cells i{background:#243049;}
+  .cells i.on{background:var(--esm);}
+  .foot .lbl{font-family:var(--mono);font-size:23px;color:var(--gris);white-space:nowrap;}
+  .foot .lbl b{color:var(--teal);}
+  .dark .foot .lbl b{color:var(--menta);}
+
+  /* portada */
+  .cover{display:flex;height:100%;}
+  .cover .l{flex:1.25;padding:96px;display:flex;flex-direction:column;justify-content:center;}
+  .cover .kick{font-family:var(--mono);font-size:30px;letter-spacing:.16em;color:var(--menta);}
+  .cover .wm{font-family:var(--disp);font-weight:700;font-size:154px;line-height:.9;letter-spacing:-.03em;margin-top:20px;background:linear-gradient(100deg,#6EE7B7,#10B981 50%,#0D9488);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .cover .sub{font-family:var(--disp);font-weight:400;font-size:44px;color:#CBD5E1;margin-top:14px;}
+  .cover .pm{font-size:32px;color:var(--gris2);margin-top:26px;}
+  .cover .chips{display:flex;gap:18px;margin-top:44px;flex-wrap:wrap;}
+  .cover .chips span{font-family:var(--mono);font-size:27px;color:var(--menta);background:#12261f;border:1px solid #1f4034;border-radius:10px;padding:14px 26px;}
+  .cover .r{flex:1;background:var(--grafito2);border-left:1px solid #243049;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:40px;padding:60px;}
+  .cgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;width:100%;}
+  .cgrid i{aspect-ratio:1;border-radius:7px;background:var(--esm);}
+  .spine{display:flex;gap:14px;width:100%;}
+  .spine div{flex:1;border-radius:12px;padding:18px 0;text-align:center;background:#12261f;border:1px solid #1f4034;}
+  .spine div .l{font-family:var(--mono);font-weight:600;font-size:34px;color:var(--menta);}
+  .spine div .w{font-family:var(--disp);font-size:21px;color:#93A3B8;margin-top:2px;}
+
+  /* spec rows */
+  .spec{display:flex;flex-direction:column;margin-top:6px;}
+  .spec .row{display:flex;gap:30px;align-items:baseline;padding:17px 0;border-top:1px solid var(--borde);}
+  .spec .row:first-child{border-top:0;}
+  .spec .k{font-family:var(--mono);font-size:24px;color:var(--teal);width:430px;text-transform:uppercase;letter-spacing:.06em;flex:0 0 430px;}
+  .spec .v{font-size:36px;color:var(--tinta);font-family:var(--disp);font-weight:500;}
+  .spec .v small{font-family:var(--sans);font-weight:400;color:var(--gris);font-size:26px;}
+
+  /* currículo list */
+  .clist{display:flex;flex-direction:column;gap:14px;margin-top:8px;}
+  .clist .it{display:flex;gap:22px;align-items:flex-start;}
+  .clist .it .c{font-family:var(--mono);font-weight:600;font-size:27px;color:var(--esm);background:var(--mentaf);border-radius:8px;padding:4px 16px;}
+  .clist .it .x{font-size:27px;color:#334155;line-height:1.38;max-width:1450px;}
+
+  /* horario */
+  .htable{width:100%;border-collapse:separate;border-spacing:8px;margin-top:14px;}
+  .htable th{font-family:var(--mono);font-size:25px;color:var(--gris);font-weight:500;padding:8px;text-align:center;}
+  .htable td{background:#fff;border:1px solid var(--borde);border-radius:10px;height:92px;text-align:center;font-family:var(--mono);font-size:23px;color:var(--gris2);}
+  .htable td.hora{background:transparent;border:0;color:var(--gris);text-align:right;padding-right:18px;font-size:24px;white-space:nowrap;}
+  .htable td.on{background:linear-gradient(110deg,var(--esm),var(--teal));color:#04231b;font-family:var(--disp);font-weight:700;font-size:28px;border:0;}
+
+  /* contenidos cards */
+  .ucards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:12px;}
+  .uc{background:#fff;border:1px solid var(--borde);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;}
+  .uc .cap{height:8px;background:linear-gradient(110deg,var(--esm),var(--teal));}
+  .uc .in{padding:22px 24px;flex:1;display:flex;flex-direction:column;}
+  .uc .n{font-family:var(--disp);font-weight:700;font-size:28px;color:var(--teal);}
+  .uc .t{font-family:var(--disp);font-weight:600;font-size:25px;margin-top:6px;line-height:1.15;}
+  .uc .f{font-size:22px;color:var(--gris);margin-top:8px;line-height:1.35;flex:1;}
+  .uc .m{font-family:var(--mono);font-size:20px;color:var(--teal);margin-top:12px;}
+
+  /* bullets */
+  .bullets{display:flex;flex-direction:column;gap:16px;margin-top:10px;}
+  .bullets .b{display:flex;gap:18px;align-items:flex-start;font-size:32px;line-height:1.38;color:#1f2937;}
+  .bullets .b .dot{color:var(--esm);font-weight:700;}
+  .bullets .b.warn{background:#FBF1E3;border-left:6px solid var(--ambar);border-radius:0 12px 12px 0;padding:18px 24px;}
+  .bullets .b.warn .dot{color:var(--ambar);}
+  .bullets .b b{color:var(--teal);}
+
+  .big{font-family:var(--disp);font-weight:500;font-size:50px;line-height:1.3;max-width:1500px;color:#1f2937;}
+  .big b{color:var(--teal);font-weight:700;}
+
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:16px 46px;margin-top:8px;}
+  .step{display:flex;gap:20px;align-items:flex-start;}
+  .step .n{font-family:var(--mono);font-size:28px;color:var(--esm);font-weight:600;padding-top:3px;}
+  .step .t{font-family:var(--disp);font-weight:600;font-size:30px;}
+  .step .d{font-size:23px;color:var(--gris);margin-top:2px;line-height:1.32;}
+
+  .steps3{display:flex;gap:20px;margin-top:16px;}
+  .steps3 .s{flex:1;background:#fff;border:1px solid var(--borde);border-radius:16px;padding:26px 28px;}
+  .steps3 .s .n{width:60px;height:60px;border-radius:14px;background:var(--esm);color:#04231b;font-family:var(--disp);font-weight:700;font-size:30px;display:flex;align-items:center;justify-content:center;}
+  .steps3 .s .t{font-family:var(--disp);font-weight:600;font-size:28px;margin-top:14px;}
+  .steps3 .s .d{font-size:23px;color:var(--gris);margin-top:6px;line-height:1.4;}
+
+  /* RAs */
+  .ras{display:flex;flex-direction:column;gap:18px;margin-top:12px;}
+  .ra{display:flex;gap:26px;align-items:center;background:var(--grafito2);border:1px solid #243049;border-left:5px solid var(--esm);border-radius:14px;padding:22px 32px;}
+  .ra .code{font-family:var(--mono);font-weight:600;font-size:32px;color:var(--menta);white-space:nowrap;}
+  .ra .txt{font-size:28px;color:#CBD5E1;line-height:1.32;}
+  .ra .txt b{color:#fff;}
+  .ra .pct{margin-left:auto;font-family:var(--disp);font-weight:700;font-size:40px;color:var(--esm);white-space:nowrap;}
+
+  .dudas{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;position:relative;gap:10px;}
+  .dudas .k{font-family:var(--mono);font-size:32px;color:var(--gris2);letter-spacing:.12em;}
+  .dudas .q{font-family:var(--disp);font-weight:700;font-size:200px;color:var(--menta);line-height:1;}
+  .bgcells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(24,1fr);gap:10px;padding:40px;opacity:.05;pointer-events:none;}
+  .bgcells i{aspect-ratio:1;border-radius:5px;background:var(--esm);}
+</style>
+<style>
+@font-face { font-family: 'Gaz Rg'; src: url('assets/fonts/GazRg-Regular.woff2') format('woff2'), url('assets/fonts/GazRg-Regular.woff') format('woff'); font-weight: 100 900; font-style: normal; font-display: swap; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage" id="stage">
+
+<!-- 01 · PORTADA -->
+<section><div class="slide dark">
+  <div class="cover">
+    <div class="l">
+      <div class="kick">AN5797 · 2º DAW · Optativa</div>
+      <div class="wm">DAWFS</div>
+      <div class="sub">Desarrollo de Aplicaciones Web Fullstack</div>
+    </div>
+    <div class="r">
+      <div class="cgrid" id="cover-grid"></div>
+      <div class="spine">
+        <div><div class="l">M</div><div class="w">MongoDB</div></div>
+        <div><div class="l">E</div><div class="w">Express</div></div>
+        <div><div class="l">R</div><div class="w">React</div></div>
+        <div><div class="l">N</div><div class="w">Node</div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 02 · EL TÍTULO -->
+<section><div class="slide light">
+  <div class="head"><div class="idx"><div class="sq">02</div><div class="kick">El título</div></div><div class="mern-mini"><span>M</span><span>E</span><span>R</span><span>N</span></div></div>
+  <div class="body">
+    <h1 class="title sm">Ciclo · Desarrollo de Aplicaciones Web</h1>
+    <div class="spec" style="margin-top:26px;">
+      <div class="row"><div class="k">Nivel</div><div class="v">Formación Profesional de Grado Superior</div></div>
+      <div class="row"><div class="k">Duración del ciclo</div><div class="v">2000 horas</div></div>
+      <div class="row"><div class="k">Familia profesional</div><div class="v">Informática y Comunicaciones</div></div>
+      <div class="row"><div class="k">Referente europeo</div><div class="v">CINE-5b <small>· Clasificación Internacional Normalizada de la Educación</small></div></div>
+      <div class="row"><div class="k">Normativa</div><div class="v">Real Decreto 405/2023, de 29 de mayo</div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="cells" data-from="1" data-to="21"></div><div class="lbl">Familia · <b>Informática y Comunicaciones</b></div></div>
+</div></section>
+
+<!-- 03 · EL MÓDULO -->
+<section><div class="slide light">
+  <div class="head"><div class="idx"><div class="sq">03</div><div class="kick">El módulo</div></div><div class="mern-mini"><span>M</span><span>E</span><span>R</span><span>N</span></div></div>
+  <div class="body">
+    <h1 class="title sm">Desarrollo de Aplicaciones Web Fullstack</h1>
+    <div class="spec" style="margin-top:26px;">
+      <div class="row"><div class="k">Código · tipo</div><div class="v">AN5797 <small>· módulo optativo</small></div></div>
+      <div class="row"><div class="k">Curso</div><div class="v">2º DAW</div></div>
+      <div class="row"><div class="k">Sesiones</div><div class="v">3 h/semana · <span style="color:var(--teal)">Viernes 08:00–11:00</span></div></div>
+      <div class="row"><div class="k">Duración</div><div class="v">63 horas <small>· 21 semanas</small></div></div>
+      <div class="row"><div class="k">Evaluaciones</div><div class="v">2 parciales + 2 finales</div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="cells" data-from="1" data-to="21"></div><div class="lbl">DAWFS · <b>63 horas</b></div></div>
+</div></section>
+
+<!-- 04 · CURRÍCULO · OBJETIVOS -->
+<section><div class="slide light">
+  <div class="head"><div class="idx"><div class="sq">04</div><div class="kick">Currículo · Objetivos</div></div><div class="mern-mini"><span>M</span><span>E</span><span>R</span><span>N</span></div></div>
+  <div class="body">
+    <h1 class="title sm">Objetivos generales</h1>
+    <div class="clist" style="margin-top:20px;">
+      <div class="it"><div class="c">f</div><div class="x">Seleccionar lenguajes, objetos y herramientas, interpretando las especificaciones para desarrollar aplicaciones web con acceso a bases de datos.</div></div>
+      <div class="it"><div class="c">g</div><div class="x">Utilizar lenguajes, objetos y herramientas, interpretando las especificaciones para desarrollar aplicaciones web con acceso a bases de datos.</div></div>
+      <div class="it"><div class="c">i</div><div class="x">Utilizar lenguajes de marcas y estándares web, asumiendo el manual de estilo, para desarrollar interfaces en aplicaciones web.</div></div>
+      <div class="it"><div class="c">n</div><div class="x">Elaborar y mantener la documentación de los procesos, utilizando herramientas de generación de documentación y control de versiones.</div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="cells" data-from="1" data-to="21"></div><div class="lbl">Objetivos generales <b>del ciclo</b></div></div>
+</div></section>
+
+<!-- 05 · CURRÍCULO · COMPETENCIAS -->
+<section><div class="slide light">
+  <div class="head"><div class="idx"><div class="sq">05</div><div class="kick">Currículo · Competencias</div></div><div class="mern-mini"><span>M</span><span>E</span><span>R</span><span>N</span></div></div>
+  <div class="body">
+    <h1 class="title sm">Competencias profesionales, personales y sociales</h1>
+    <div class="clist" style="margin-top:20px;">
+      <div class="it"><div class="c">e</div><div class="x">Desarrollar aplicaciones web con acceso a bases de datos utilizando lenguajes, objetos de acceso y herramientas adecuados a las especificaciones.</div></div>
+      <div class="it"><div class="c">k</div><div class="x">Desarrollar y integrar servicios y componentes en otras aplicaciones web, asegurando su funcionalidad.</div></div>
+      <div class="it"><div class="c">n</div><div class="x">Elaborar y mantener la documentación de los procesos de desarrollo, utilizando herramientas de gestión de versiones y trabajo colaborativo.</div></div>
+      <div class="it"><div class="c">t</div><div class="x">Organizar y coordinar equipos de trabajo, resolviendo problemas, participando y comunicándose de forma responsable.</div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="cells" data-from="1" data-to="21"></div><div class="lbl">Competencias <b>del ciclo</b></div></div>
+</div></section>
+
+<!-- 06 · HORARIO -->
+<section><div class="slide light">
+  <div class="head"><div class="idx"><div class="sq">06</div><div class="kick">Horario</div></div><div class="mern-mini"><span>M</span><span>E</span><span>R</span><span>N</span></div></div>
+  <div class="body">
+    <h1 class="title sm">Distribución horaria</h1>
+    <table class="htable">
+      <tr><th></th><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th></tr>
+      <tr><td class="hora">08:00 – 09:00</td><td></td><td></td><td></td><td></td><td class="on">DAWFS</td></tr>
+      <tr><td class="hora">09:00 – 10:00</td><td></td><td></td><td></td><td></td><td class="on">DAWFS</td></tr>
+      <tr><td class="hora">10:00 – 11:00</td><td></td><td></td><td></td><td></td><td class="on">DAWFS</td></tr>
+    </table>
+  </div>
+  <div class="foot"><div class="cells" data-from="1" data-to="21"></div><div class="lbl">Viernes · <b>08:00 – 11:00</b> · 3 h</div></div>
+</div></section>
+
+<!-- 07 · METODOLOGÍA -->
+<section><div class="slide light">
+  <div class="head"><div class="idx"><div class="sq">07</div><div class="kick">Metodología</div></div><div class="mern-mini"><span>M</span><span>E</span><span>R</span><span>N</span></div></div>
+  <div class="body">
+    <h1 class="title">¿Cómo aprendemos?</h1>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><div><div class="t">Seminarios cortos</div><div class="d">Píldora de 1 h + 2 h de taller/sprint sobre el producto del equipo.</div></div></div>
+      <div class="step"><div class="n">02</div><div><div class="t">Evaluación por proyectos</div><div class="d">Cada criterio se demuestra con un hito entregable, no con un examen.</div></div></div>
+      <div class="step"><div class="n">03</div><div><div class="t">Trabajo diario y responsable</div><div class="d">En equipo y con Git: tu contribución se ve en el historial.</div></div></div>
+      <div class="step"><div class="n">04</div><div><div class="t">El grupo es tu prioridad</div><div class="d">Os organizáis, os ayudáis y avanzáis juntos.</div></div></div>
+      <div class="step"><div class="n">05</div><div><div class="t">Objetivo: portfolio y empleo</div><div class="d">Terminas con un producto real desplegado que enseñar.</div></div></div>
+      <div class="step"><div class="n">06</div><div><div class="t">La IA, permitida y documentada</div><div class="d">La usas, la explicas en <span style="font-family:var(--mono)">DECISIONES.md</span> y la defiendes.</div></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="cells" data-from="1" data-to="2"></div><div class="lbl"><b>ABP + Scrum</b> · aprender con IA</div></div>
+</div></section>
+
+<!-- 08 · RAs (oscuro) -->
+<section><div class="slide dark" style="position:relative;">
+  <div class="bgcells" id="bg-ras"></div>
+  <div class="head" style="position:relative;"><div class="idx"><div class="sq">08</div><div class="kick">Evaluación por criterios</div></div><div class="mern-mini"><span>M</span><span>E</span><span>R</span><span>N</span></div></div>
+  <div class="body" style="position:relative;">
+    <h1 class="title">Resultados de aprendizaje</h1>
+    <div class="ras">
+      <div class="ra"><div class="code">RA1</div><div class="txt">Diseña y desarrolla el <b>backend</b>: APIs RESTful, autenticación y persistencia en NoSQL.</div><div class="pct">33%</div></div>
+      <div class="ra"><div class="code">RA2</div><div class="txt">Desarrolla <b>interfaces dinámicas</b> con React: componentes, estado y consumo de servicios remotos.</div><div class="pct">33%</div></div>
+      <div class="ra"><div class="code">RA3</div><div class="txt">Integra y <b>despliega</b> la aplicación fullstack: entornos, control de versiones y calidad.</div><div class="pct">33%</div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="cells" data-from="1" data-to="21"></div><div class="lbl">3 RA al <b>33 %</b> · 63 h</div></div>
+</div></section>
+
+<!-- 09 · CONTENIDOS -->
+<section><div class="slide light">
+  <div class="head"><div class="idx"><div class="sq">09</div><div class="kick">Contenidos</div></div><div class="mern-mini"><span>M</span><span>E</span><span>R</span><span>N</span></div></div>
+  <div class="body">
+    <h1 class="title sm">Cuatro unidades, un solo proyecto</h1>
+    <div class="ucards">
+      <div class="uc"><div class="cap"></div><div class="in"><div class="n">UD0</div><div class="t">The Studio</div><div class="f">Método, equipos y arranque del proyecto.</div></div></div>
+      <div class="uc"><div class="cap"></div><div class="in"><div class="n">UD1 · RA1</div><div class="t">The Engine Room</div><div class="f">Backend: API REST, auth y NoSQL (Mongo · Express · Node).</div></div></div>
+      <div class="uc"><div class="cap"></div><div class="in"><div class="n">UD2 · RA2</div><div class="t">The Interface</div><div class="f">Frontend con React: componentes, estado y consumo de la API.</div></div></div>
+      <div class="uc"><div class="cap"></div><div class="in"><div class="n">UD3 · RA3</div><div class="t">Ship It</div><div class="f">Integración, control de versiones, calidad y despliegue.</div></div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="cells" data-from="1" data-to="21"></div><div class="lbl">4 unidades · <b>21 sesiones</b></div></div>
+</div></section>
+
+<!-- 10 · ¿Y MI CALIFICACIÓN? -->
+<section><div class="slide light">
+  <div class="head"><div class="idx"><div class="sq">10</div><div class="kick">Evaluación · Calificación</div></div><div class="mern-mini"><span>M</span><span>E</span><span>R</span><span>N</span></div></div>
+  <div class="body">
+    <h1 class="title">¿Y mi calificación?</h1>
+    <div class="bullets">
+      <div class="b"><div class="dot">●</div><div>Clases presenciales y <b>evaluación por criterios de evaluación</b>.</div></div>
+      <div class="b"><div class="dot">●</div><div>Cada criterio se evalúa a través de un <b>proyecto o hito entregable</b> del mismo.</div></div>
+      <div class="b"><div class="dot">●</div><div>Proyecto o hito <b>no entregado</b> (sin justificación) → <b style="color:var(--wow)">0 puntos</b>.</div></div>
+      <div class="b warn"><div class="dot">▲</div><div>Más de un <b>20 % de faltas</b>: pérdida de la evaluación continua → <b>prueba final</b> + entrega de los proyectos y actividades evaluables del curso.</div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="cells" data-from="1" data-to="21"></div><div class="lbl">Evaluación por <b>criterios</b></div></div>
+</div></section>
+
+<!-- 11 · CÓMO SE CALCULA -->
+<section><div class="slide light">
+  <div class="head"><div class="idx"><div class="sq">11</div><div class="kick">Evaluación · Cálculo</div></div><div class="mern-mini"><span>M</span><span>E</span><span>R</span><span>N</span></div></div>
+  <div class="body">
+    <h1 class="title">Calificación final</h1>
+    <div class="big" style="margin-top:22px;">Media aritmética de la calificación obtenida en los <b>resultados de aprendizaje impartidos</b> hasta el momento de la evaluación.</div>
+    <div style="display:flex;gap:18px;margin-top:40px;">
+      <div style="font-family:var(--mono);font-size:30px;color:var(--teal);background:var(--mentaf);border-radius:10px;padding:14px 26px;">RA1 · 33%</div>
+      <div style="font-family:var(--mono);font-size:30px;color:var(--teal);background:var(--mentaf);border-radius:10px;padding:14px 26px;">RA2 · 33%</div>
+      <div style="font-family:var(--mono);font-size:30px;color:var(--teal);background:var(--mentaf);border-radius:10px;padding:14px 26px;">RA3 · 33%</div>
+    </div>
+  </div>
+  <div class="foot"><div class="cells" data-from="1" data-to="21"></div><div class="lbl">Media de los <b>RA impartidos</b></div></div>
+</div></section>
+
+<!-- 12 · RECUPERACIÓN -->
+<section><div class="slide light">
+  <div class="head"><div class="idx"><div class="sq">12</div><div class="kick">Evaluación · Recuperación</div></div><div class="mern-mini"><span>M</span><span>E</span><span>R</span><span>N</span></div></div>
+  <div class="body">
+    <h1 class="title sm">Recuperación y subida de calificaciones</h1>
+    <div class="bullets" style="margin-top:20px;">
+      <div class="b"><div class="dot">●</div><div><b>Prueba teórico-práctica</b> de cada RA que no se haya superado o que se quiera subir de calificación.</div></div>
+      <div class="b"><div class="dot">●</div><div>O bien la <b>entrega del proyecto/hito pendiente</b>.</div></div>
+    </div>
+    <div class="steps3" style="margin-top:34px;">
+      <div class="s"><div class="n">1</div><div class="t">Previo a la evaluación final</div><div class="d">Mayo</div></div>
+      <div class="s"><div class="n">2</div><div class="t">Periodo de recuperación</div><div class="d">Junio</div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="cells" data-from="1" data-to="21"></div><div class="lbl">Momentos · <b>mayo · junio</b></div></div>
+</div></section>
+
+<!-- 13 · COMUNICACIÓN -->
+<section><div class="slide light">
+  <div class="head"><div class="idx"><div class="sq">13</div><div class="kick">Comunicación</div></div><div class="mern-mini"><span>M</span><span>E</span><span>R</span><span>N</span></div></div>
+  <div class="body">
+    <h1 class="title">Canales</h1>
+    <div class="spec" style="margin-top:22px;">
+      <div class="row"><div class="k">Plataforma</div><div class="v">Moodle Centros</div></div>
+      <div class="row"><div class="k">Familias / avisos</div><div class="v">iPasen</div></div>
+      <div class="row"><div class="k">Correo</div><div class="v" style="font-family:var(--mono);font-size:32px;">mrivsan736@g.educaand.es</div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="cells" data-from="1" data-to="21"></div><div class="lbl">Moodle · Pasen · <b>correo</b></div></div>
+</div></section>
+
+<!-- 14 · ¿DUDAS? (oscuro) -->
+<section><div class="slide dark" style="position:relative;">
+  <div class="bgcells" id="bg-dudas"></div>
+  <div class="dudas">
+    <div class="k">// turno de preguntas</div>
+    <div class="q">¿Dudas?</div>
+  </div>
+</div></section>
+
+<!-- 15 · PRIMEROS PASOS -->
+<section><div class="slide light">
+  <div class="head"><div class="idx"><div class="sq">15</div><div class="kick">¡Empezamos!</div></div><div class="mern-mini"><span>M</span><span>E</span><span>R</span><span>N</span></div></div>
+  <div class="body">
+    <h1 class="title">Primeros pasos</h1>
+    <div class="steps3" style="margin-top:26px;">
+      <div class="s"><div class="n">1</div><div class="t">Accede a Moodle Centros</div><div class="d">Entra en la plataforma del centro.</div></div>
+      <div class="s"><div class="n">2</div><div class="t">Inicia sesión con iPasen</div><div class="d">Usuario y contraseña de Pasen.</div></div>
+      <div class="s"><div class="n">3</div><div class="t">Actualiza tus datos</div><div class="d">Cambia tu email y revisa tu perfil.</div></div>
+      <div class="s"><div class="n">4</div><div class="t">Evaluación inicial</div><div class="d">Cuestionario de punto de partida.</div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="cells" data-from="1" data-to="21"></div><div class="lbl">Moodle Centros · <b>iPasen</b></div></div>
+</div></section>
+
+</div></div>
+<div class="navarrows"><button id="prev">‹</button><button id="next">›</button></div>
+<div class="navc" id="counter">1 / 15</div>
+
+<script>
+  // motivos generados
+  (function(){
+    const g=document.getElementById('cover-grid');
+    if(g){const lv=[0.12,0.12,0.2,0.35,0.55,0.75,1,1];for(let i=0;i<108;i++){const d=document.createElement('i');d.style.opacity=lv[Math.floor(Math.random()*lv.length)];g.appendChild(d);}}
+    ['bg-ras','bg-dudas'].forEach(id=>{const b=document.getElementById(id);if(b){for(let i=0;i<24*13;i++)b.appendChild(document.createElement('i'));}});
+    document.querySelectorAll('.cells').forEach(c=>{const f=+c.dataset.from||0,t=+c.dataset.to||0;for(let s=1;s<=21;s++){const i=document.createElement('i');if(s>=f&&s<=t)i.className='on';c.appendChild(i);}});
+  })();
+  // motor de diapositivas (escala al viewport, sin dependencias)
+  (function(){
+    const stage=document.getElementById('stage');
+    const slides=Array.from(stage.children).filter(el=>el.tagName==='SECTION');
+    const counter=document.getElementById('counter');
+    let cur=0;
+    function fit(){const s=Math.min(window.innerWidth/1920,window.innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+    function show(i){cur=(i+slides.length)%slides.length;slides.forEach((s,k)=>s.classList.toggle('active',k===cur));counter.textContent=(cur+1)+' / '+slides.length;try{history.replaceState(null,'','#'+(cur+1));}catch(e){}}
+    window.addEventListener('resize',fit);
+    window.addEventListener('keydown',e=>{
+      if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){show(cur+1);e.preventDefault();}
+      else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){show(cur-1);e.preventDefault();}
+      else if(e.key==='Home'){show(0);} else if(e.key==='End'){show(slides.length-1);}
+    });
+    document.getElementById('next').addEventListener('click',()=>show(cur+1));
+    document.getElementById('prev').addEventListener('click',()=>show(cur-1));
+    fit();
+    const h=parseInt((location.hash||'').replace('#',''),10);
+    show(h>=1&&h<=slides.length?h-1:0);
+  })();
+</script>
+</body>
+</html>

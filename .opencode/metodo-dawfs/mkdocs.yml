@@ -1,0 +1,103 @@
+site_name: DAWFS
+site_description: Material del módulo optativo Desarrollo de Aplicaciones Web Full Stack (2º DAW) · IES Rafael Alberti
+site_author: Manuel Jesús Rivas Sández · IES Rafael Alberti
+site_url: https://ies-rafael-alberti.github.io/DAWFS-26-27/
+copyright: IES Rafael Alberti · CC BY-SA 4.0
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: es
+  logo: assets/logo-header.png
+  favicon: assets/favicon.png
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.tracking
+    - navigation.indexes
+    - navigation.sections
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+
+extra_css:
+  - stylesheets/extra.css
+extra_javascript:
+  - javascripts/bloques.js
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - def_list
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+docs_dir: contenido
+site_dir: site
+use_directory_urls: false
+hooks:
+  - scripts/hooks.py
+plugins:
+  - search:
+      lang: es
+validation:
+  links:
+    unrecognized_links: info
+    absolute_links: info
+    anchors: info
+
+# Cada unidad entra aquí, dentro de «Referencias», en su commit («Abre UDn»).
+# Menú fijo, sin desplegables: cada página muestra sus bloques debajo (javascripts/bloques.js).
+nav:
+  - Inicio: index.md
+  - Referencias:
+      - referencias/index.md
+      - "UD0 · The Studio": ud0/index.md
+      - "UD1 · The Engine Room": ud1/index.md
+  - Proyectos:
+      - proyectos/index.md
+      - Propuesta de proyecto grupal: proyectos/propuesta-proyecto-grupal.md
+      - Trabajar con el agente: proyectos/agente.md
+      - Sprints: proyectos/sprints/index.md
+      - "Sprint 1 · El estudio, listo para construir": proyectos/sprints/sprint-1.md
+  - Diapositivas: diapositivas.md

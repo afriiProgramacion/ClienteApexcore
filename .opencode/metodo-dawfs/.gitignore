@@ -1,0 +1,13 @@
+.DS_Store
+.venv/
+site/
+exports/
+.cache/
+__pycache__/
+*.pyc
+
+# Borradores y material del profesor: no se suben nunca
+_trabajo/
+
+# Herramientas locales del profesor
+previsualizar.sh

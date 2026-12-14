@@ -1,0 +1,31 @@
+{#- Pestañas de Material con un desplegable «Referencias» que agrupa las entradas del nav que empiezan por «UD». -#}
+{% import "partials/tabs-item.html" as item with context %}
+{% macro first_url(nav_item) -%}
+  {%- if nav_item.children -%}{{ first_url(nav_item.children | first) }}{%- else -%}{{ nav_item.url | url }}{%- endif -%}
+{%- endmacro %}
+{% set uds = [] %}
+{% for nav_item in nav.items %}{% if nav_item.title and nav_item.title.startswith("UD") %}{% set _ = uds.append(nav_item) %}{% endif %}{% endfor %}
+<nav class="md-tabs" aria-label="{{ lang.t('tabs') }}" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      {% set ns = namespace(done=false) %}
+      {% for nav_item in nav.items %}
+        {% if nav_item in uds %}
+          {% if not ns.done %}
+            {% set ns.done = true %}
+            <li class="md-tabs__item dawfs-menu{% if uds | selectattr('active') | list %} md-tabs__item--active{% endif %}">
+              <a href="{{ first_url(uds | first) }}" class="md-tabs__link" aria-haspopup="true">Referencias <span class="dawfs-menu__icon">{% include ".icons/material/chevron-down.svg" %}</span></a>
+              <ul class="dawfs-menu__list">
+                {% for ud in uds %}
+                  <li><a href="{{ first_url(ud) }}"{% if ud.active %} class="dawfs-menu__active"{% endif %}>{{ ud.title }}</a></li>
+                {% endfor %}
+              </ul>
+            </li>
+          {% endif %}
+        {% else %}
+          {{ item.render(nav_item) }}
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+</nav>

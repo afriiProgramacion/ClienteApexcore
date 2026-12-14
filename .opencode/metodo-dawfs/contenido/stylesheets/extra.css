@@ -1,0 +1,429 @@
+/* DAWFS · Desarrollo de Aplicaciones Web Full Stack — apuntes (MkDocs Material)
+   Mismo estilo que HE, AFI y DWEC (Gaz Rg en títulos, cabecera con línea en degradado, avisos),
+   con la paleta de DAWFS:
+   · Grafito (#0F172A): cabecera y menú superior.
+   · Teal (#0D9488): enlaces, números y acentos.
+   · Esmeralda (#10B981) → menta (#6EE7B7): degradado de firma. */
+
+@font-face {
+  font-family: "Gaz Rg";
+  src: url("../fonts/GazRg-Regular.woff2") format("woff2"),
+       url("../fonts/GazRg-Regular.woff") format("woff");
+  font-display: swap;
+}
+
+:root {
+  --dawfs-red: #10B981; --dawfs-red-d: #0D9488; --dawfs-red-t: #E7F8F1;
+  --dawfs-blue: #0D9488; --dawfs-blue-d: #0F172A; --dawfs-blue-t: #ECFDF5;
+  --dawfs-purple: #0F172A; --dawfs-purple-t: #E7F8F1;
+  --dawfs-night: #0B0F1A;
+  --dawfs-ink: #111111; --dawfs-muted: #6B7079; --dawfs-line: #E3E5E8;
+  --al-gradient: linear-gradient(90deg, #10B981, #6EE7B7);
+  --al-heading: "Gaz Rg", "Roboto", Helvetica, Arial, sans-serif;
+}
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #0F172A;
+  --md-primary-fg-color--dark: #020617;
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: var(--dawfs-purple);
+  --md-typeset-a-color: var(--dawfs-blue);
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #0B1220;
+  --md-primary-fg-color--dark: #0B1220;
+  --md-primary-bg-color: #E6E8EC;
+  --md-default-bg-color: #0F131C;
+  --md-accent-fg-color: #6EE7B7;
+  --md-typeset-a-color: #6EE7B7;
+  --dawfs-purple: #6EE7B7; --dawfs-purple-t: #11302A;
+  --dawfs-ink: #E6E8EC; --dawfs-muted: #9AA1AD; --dawfs-line: #2A2F3A; --dawfs-blue-t: #0F2A26;
+}
+
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+/* ── Cabecera y pestañas: bloque azul con la línea del degradado ── */
+.md-header { box-shadow: none; }
+.md-header__topic:first-child { font-family: var(--al-heading); font-size: 1.05rem; letter-spacing: .06em; }
+.md-tabs { position: relative; }
+.md-tabs::after { content:""; pointer-events:none; position:absolute; left:0; right:0; bottom:0; height:3px; background: var(--al-gradient); }
+.md-tabs__link { opacity: .72; font-weight: 500; }
+.md-tabs__item--active .md-tabs__link, .md-tabs__link:hover { opacity: 1; }
+.md-tabs__item--active .md-tabs__link { font-weight: 700; }
+.md-header__button.md-logo img { height: 1.6rem; }
+[data-md-color-scheme="default"] .md-search__form { background: rgba(255,255,255,.14); }
+[data-md-color-scheme="default"] .md-search__form:hover { background: rgba(255,255,255,.22); }
+
+/* ── Menú lateral ── */
+.md-nav--primary > .md-nav__title { display: none; }
+.md-nav__item--section > .md-nav__link[for], .md-nav__item--section > .md-nav__link {
+  font-family: var(--al-heading); font-size: .8rem; letter-spacing: .04em; color: var(--dawfs-ink);
+}
+.md-nav__link--active, .md-nav__item .md-nav__link--active { color: var(--dawfs-purple) !important; font-weight: 600; }
+.md-nav--integrated .md-nav--secondary .md-nav__link { color: var(--dawfs-muted); }
+.md-nav--integrated .md-nav--secondary { border-left: 2px solid var(--dawfs-line); margin-left: .6rem; }
+
+/* ── Tipografía ── */
+.md-typeset h1, .md-typeset h2, .md-typeset h3 { font-family: var(--al-heading); font-weight: normal; letter-spacing: .01em; color: var(--dawfs-ink); }
+.md-typeset h1 { font-size: 2.2em; line-height: 1.15; }
+.md-typeset h2 { font-size: 1.45em; margin-top: 1.8em; }
+.md-typeset h3 { font-size: 1.15em; }
+
+/* Etiqueta de sección */
+.md-typeset .dawfs-label {
+  font-family: "JetBrains Mono", Menlo, monospace; font-size: .62rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--dawfs-purple); margin: 2.4rem 0 .9rem;
+  display: flex; align-items: center; gap: .8rem;
+}
+.md-typeset .dawfs-label::after { content:""; flex: 1; height: 1px; background: var(--dawfs-line); }
+
+/* ── Portada ── */
+/* Portada: sin recuadro. Etiqueta, título grande, trazo del degradado y entradilla */
+.md-typeset .dawfs-hero { margin:2.2rem 0 1.8rem; }
+.md-typeset .dawfs-hero .kicker { display:block; font-family:"JetBrains Mono",Menlo,monospace; font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--dawfs-purple); }
+.md-typeset .dawfs-hero .brand { display:block; font-family:var(--al-heading); font-size:3.2rem; line-height:1.02; margin-top:.5rem; color:var(--dawfs-ink); }
+.md-typeset .dawfs-hero .brand::after { content:""; display:block; width:4.5rem; height:4px; border-radius:2px; background:var(--al-gradient); margin-top:1rem; }
+.md-typeset .dawfs-hero .lead { display:block; font-size:1rem; line-height:1.6; color:var(--dawfs-muted); margin-top:1rem; max-width:38rem; }
+.md-typeset .dawfs-intro { font-size:.9rem; line-height:1.7; color:var(--dawfs-ink); max-width:46rem; }
+.md-typeset .dawfs-intro p { margin:0; }
+
+/* Las cuatro fases */
+.md-typeset .dawfs-phases { display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:1px solid var(--dawfs-line); border-radius:10px; overflow:hidden; }
+.md-typeset .dawfs-phases > div { padding:1rem 1.1rem 1.1rem; position:relative; }
+.md-typeset .dawfs-phases > div + div { border-left:1px solid var(--dawfs-line); }
+.md-typeset .dawfs-phases .i { display:block; font-family:"JetBrains Mono",Menlo,monospace; font-size:.6rem; color:var(--dawfs-muted); }
+.md-typeset .dawfs-phases .t { display:block; font-family:var(--al-heading); font-size:1.15rem; color:var(--dawfs-ink); margin-top:.2rem; }
+.md-typeset .dawfs-phases .d { display:block; font-size:.72rem; line-height:1.45; color:var(--dawfs-muted); margin-top:.25rem; }
+
+/* Rejilla de unidades */
+.md-typeset .dawfs-units { display:grid; grid-template-columns:repeat(4,1fr); gap:.7rem; }
+.md-typeset a.dawfs-unit { display:flex; flex-direction:column; gap:.3rem; padding:1rem 1.1rem 1rem; border:1px solid var(--dawfs-line); border-radius:10px; color:var(--dawfs-ink); text-decoration:none; position:relative; overflow:hidden; transition:border-color .15s, box-shadow .15s; }
+.md-typeset a.dawfs-unit::before { content:""; position:absolute; left:0; right:0; top:0; height:3px; background:var(--al-gradient); opacity:0; transition:opacity .15s; }
+.md-typeset a.dawfs-unit:hover { border-color:var(--dawfs-blue); box-shadow:0 4px 16px rgba(3,62,176,.10); }
+.md-typeset a.dawfs-unit:hover::before { opacity:1; }
+.md-typeset a.dawfs-unit .n { font-family:var(--al-heading); font-size:1.5rem; line-height:1; color:var(--dawfs-blue); }
+[data-md-color-scheme="slate"] .md-typeset a.dawfs-unit .n { color:#6EE7B7; }
+.md-typeset a.dawfs-unit .t { font-size:.8rem; font-weight:600; line-height:1.3; flex:1; }
+.md-typeset .dawfs-ra { font-family:"JetBrains Mono",Menlo,monospace; font-size:.58rem; letter-spacing:.08em; color:var(--dawfs-purple); }
+
+/* ── Páginas de unidad ── */
+.md-typeset .dawfs-head { margin:.6rem 0 .9rem; }
+.md-typeset .dawfs-head p { margin:0; }
+.md-typeset .dawfs-head .title { display:block; font-family:var(--al-heading); font-size:2.2rem; line-height:1.08; color:var(--dawfs-ink); margin-top:.2rem; }
+.md-typeset .dawfs-head .title::after { content:""; display:block; width:3.5rem; height:3px; border-radius:2px; background:var(--al-gradient); margin-top:.8rem; }
+.md-typeset .dawfs-lema { font-size:.95rem; line-height:1.6; color:var(--dawfs-muted); margin:0 0 .6rem; }
+[dir] .md-typeset .dawfs-head ~ h2 + ul { list-style:none; margin-left:0; padding-left:0; }
+[dir] .md-typeset .dawfs-head ~ h2 + ul > li { margin-left:0; padding:.45rem 0 .45rem 1.3rem; border-bottom:1px solid var(--dawfs-line); position:relative; }
+.md-typeset .dawfs-head ~ h2 + ul > li::before { content:""; position:absolute; left:.1rem; top:.95rem; width:.45rem; height:.45rem; border-radius:2px; background:var(--dawfs-blue); }
+
+/* Estado: en construcción */
+.md-typeset .dawfs-wip { display:flex; align-items:center; gap:.9rem; padding:1rem 1.2rem; border:1px dashed var(--dawfs-line); border-radius:10px; margin-top:2rem; background:var(--dawfs-purple-t); border-color:transparent; }
+.md-typeset .dawfs-wip .dot { display:block; width:.6rem; height:.6rem; border-radius:50%; background:#10B981; flex-shrink:0; box-shadow:0 0 0 4px rgba(227,52,87,.15); animation:dawfs-pulse 2.4s ease-in-out infinite; }
+@keyframes dawfs-pulse { 50% { box-shadow:0 0 0 7px rgba(227,52,87,.05); } }
+.md-typeset .dawfs-wip .t { display:block; font-family:var(--al-heading); font-size:.95rem; letter-spacing:.08em; text-transform:uppercase; color:var(--dawfs-ink); }
+.md-typeset .dawfs-wip .d { display:block; font-size:.78rem; color:var(--dawfs-muted); }
+.md-typeset .dawfs-wip p { margin:0; }
+
+/* Título de las páginas de contenido: mismo trazo que la cabecera de unidad */
+.md-typeset h1:not(.sr-only)::after { content:""; display:block; width:3.5rem; height:3px; border-radius:2px; background:var(--al-gradient); margin-top:.8rem; }
+.md-typeset h1:not(.sr-only) { margin-bottom:1.2rem; }
+.md-typeset h2 { padding-bottom:.3rem; border-bottom:1px solid var(--dawfs-line); }
+.md-typeset h3 { margin-top:1.6em; }
+
+/* Avisos estándar, sobrios y en la paleta */
+.md-typeset .admonition, .md-typeset details { border-width:0 0 0 3px; border-radius:0 8px 8px 0; box-shadow:none; font-size:.76rem; }
+.md-typeset .admonition.note, .md-typeset details.note, .md-typeset .admonition.info { border-color:var(--dawfs-purple); background:var(--dawfs-purple-t); }
+.md-typeset .note > .admonition-title, .md-typeset .note > summary, .md-typeset .info > .admonition-title { background:transparent; color:var(--dawfs-purple); font-weight:700; }
+.md-typeset .note > .admonition-title::before, .md-typeset .note > summary::before, .md-typeset .info > .admonition-title::before { background-color:var(--dawfs-purple); }
+.md-typeset .procedimiento, .md-typeset .error { background:transparent; }
+.md-typeset .procedimiento > .admonition-title, .md-typeset .error > .admonition-title { font-weight:700; }
+.md-typeset .admonition.procedimiento { background:var(--dawfs-blue-t); }
+.md-typeset .admonition.error { background:var(--dawfs-red-t); }
+[data-md-color-scheme="slate"] .md-typeset .admonition.error { background:#2A161B; }
+.md-typeset .procedimiento > .admonition-title, .md-typeset .error > .admonition-title { background:transparent !important; }
+
+/* Tablas */
+.md-typeset table:not([class]) { border:1px solid var(--dawfs-line); border-radius:8px; font-size:.75rem; }
+.md-typeset table:not([class]) th { background:var(--dawfs-blue-t); color:var(--dawfs-blue); font-weight:600; }
+
+/* ───────── AFI: avisos red team / blue team ─────────
+   Uso en Markdown:
+   !!! procedimiento "Procedimiento"      (azul · método)
+   !!! error "Error frecuente"            (rojo · riesgo)
+   !!! ia "Momento IA"                    (degradado)
+*/
+:root {
+  --md-admonition-icon--procedimiento: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="black" stroke-width="2"/></svg>');
+  --md-admonition-icon--error: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01" fill="none" stroke="black" stroke-width="2"/></svg>');
+  --md-admonition-icon--ia: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="black" stroke-width="2"/><rect x="9" y="9" width="6" height="6" fill="none" stroke="black" stroke-width="2"/></svg>');
+}
+.md-typeset .admonition.procedimiento, .md-typeset details.procedimiento { border-color: var(--dawfs-blue); }
+.md-typeset .procedimiento > .admonition-title, .md-typeset .procedimiento > summary { background: var(--dawfs-blue-t); color: var(--dawfs-blue); }
+.md-typeset .procedimiento > .admonition-title::before, .md-typeset .procedimiento > summary::before { background-color: var(--dawfs-blue); -webkit-mask-image: var(--md-admonition-icon--procedimiento); mask-image: var(--md-admonition-icon--procedimiento); }
+.md-typeset .admonition.error, .md-typeset details.error { border-color: var(--dawfs-red); }
+.md-typeset .error > .admonition-title, .md-typeset .error > summary { background: var(--dawfs-red-t); color: var(--dawfs-red-d); }
+.md-typeset .error > .admonition-title::before, .md-typeset .error > summary::before { background-color: var(--dawfs-red); -webkit-mask-image: var(--md-admonition-icon--error); mask-image: var(--md-admonition-icon--error); }
+.md-typeset .admonition.ia, .md-typeset details.ia { border-color: transparent; border-image: var(--al-gradient) 1; }
+.md-typeset .ia > .admonition-title, .md-typeset .ia > summary { background: var(--md-default-fg-color--lightest); }
+.md-typeset .ia > .admonition-title::before, .md-typeset .ia > summary::before { background: var(--al-gradient); -webkit-mask-image: var(--md-admonition-icon--ia); mask-image: var(--md-admonition-icon--ia); }
+
+/* Código, hashes y rutas */
+.md-typeset code { color: var(--dawfs-blue); }
+[data-md-color-scheme="slate"] .md-typeset code { color: #6EE7B7; }
+.md-typeset pre > code { color: inherit; }
+
+
+/* ── Pie ── */
+.md-footer { background: var(--dawfs-night); }
+.md-footer-meta { background: #070A12; }
+
+@media (max-width: 900px) {
+  .md-typeset .dawfs-units { grid-template-columns:repeat(2,1fr); }
+  .md-typeset .dawfs-phases { grid-template-columns:repeat(2,1fr); }
+  .md-typeset .dawfs-phases > div:nth-child(3) { border-left:0; }
+  .md-typeset .dawfs-phases > div:nth-child(n+3) { border-top:1px solid var(--dawfs-line); }
+}
+@media (max-width: 600px) {
+  .md-typeset .dawfs-head .title { font-size:1.6rem; }
+  .md-typeset .dawfs-hero .brand { font-size:2.2rem; }
+}
+/* Sin pestañas (pantallas estrechas) la línea del degradado pasa a la cabecera */
+@media (max-width: 76.2344em) {
+  .md-header::after { content:""; pointer-events:none; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--al-gradient); }
+}
+[data-md-color-scheme="slate"] .md-typeset .error > .admonition-title { color:#FF8FA3; }
+[data-md-color-scheme="slate"] .md-typeset .procedimiento > .admonition-title { color:#6EE7B7; }
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) th { color:#6EE7B7; }
+
+/* Comprueba lo que sabes: preguntas plegables, sobrias */
+.md-typeset details.question { border-color:var(--dawfs-line); background:transparent; }
+.md-typeset .question > summary { background:transparent; color:var(--dawfs-ink); font-weight:600; }
+.md-typeset .question > summary::before { background-color:var(--dawfs-purple); }
+.md-typeset .question > summary::after { color:var(--dawfs-muted); }
+.md-typeset details.question[open] { border-color:var(--dawfs-purple); }
+.md-typeset details.question + details.question { margin-top:.5rem; }
+
+/* Desplegable «Referencias» en la barra de pestañas (overrides/partials/tabs.html) */
+.md-tabs, .md-tabs__list { overflow: visible; contain: none; }
+.dawfs-menu { position: relative; }
+.dawfs-menu__icon svg { width: .9rem; height: .9rem; fill: currentcolor; vertical-align: -.2rem; margin-left: -.1rem; }
+.dawfs-menu:hover .dawfs-menu__icon svg, .dawfs-menu:focus-within .dawfs-menu__icon svg { transform: rotate(180deg); }
+.dawfs-menu__list {
+  display: none; position: absolute; top: 100%; left: -.8rem; z-index: 10;
+  min-width: 18rem; margin: 0; padding: .4rem 0; list-style: none;
+  background: var(--md-primary-fg-color); border-top: 2px solid transparent;
+  border-image: var(--al-gradient) 1; box-shadow: 0 .4rem 1rem rgba(0,0,0,.25);
+}
+.dawfs-menu:hover .dawfs-menu__list, .dawfs-menu:focus-within .dawfs-menu__list { display: block; }
+.dawfs-menu__list li { margin: 0; }
+.dawfs-menu__list a {
+  display: block; padding: .5rem 1rem; color: rgba(255,255,255,.8);
+  font-size: .7rem; white-space: nowrap;
+}
+.dawfs-menu__list a:hover, .dawfs-menu__list a.dawfs-menu__active { color: #fff; background: rgba(255,255,255,.12); }
+
+
+/* ── Componentes propios de DAWFS (etiquetas, RA y avisos) ── */
+:root {
+  --dawfs-esmeralda: #10B981;
+  --dawfs-teal:      #0D9488;
+  --dawfs-grafito:   #0F172A;
+  --dawfs-menta:     #6EE7B7;
+  --dawfs-menta-fondo:#E7F8F1;
+  --dawfs-lienzo:    #F8FAFC;
+  --dawfs-tinta:     #0F172A;
+  --dawfs-gris:      #64748B;
+  --dawfs-borde:     #E2E8F0;
+}
+
+.dawfs-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: .68rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--dawfs-teal);
+  margin: 1.4em 0 .2em;
+}
+
+/* ---------- Tarjeta de "objetivos / metadatos" ---------- */
+.dawfs-meta {
+  background: #fff;
+  border: 1px solid var(--dawfs-borde);
+  border-radius: 14px;
+  padding: 20px 26px;
+  margin: 1.2em 0;
+}
+.dawfs-meta .lbl {
+  font-family: "JetBrains Mono", monospace;
+  font-size: .62rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--dawfs-teal);
+}
+
+/* Chips de RA */
+.dawfs-ra {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: .7rem;
+  color: var(--dawfs-teal);
+  background: var(--dawfs-menta-fondo);
+  border-radius: 6px;
+  padding: 4px 12px;
+  margin: 2px 4px 2px 0;
+}
+
+/* Chips MERN */
+.dawfs-mern {
+  display: inline-flex;
+  gap: 6px;
+  margin: .4em 0;
+}
+.dawfs-mern span {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  font-size: .72rem;
+  color: var(--dawfs-teal);
+  background: var(--dawfs-menta-fondo);
+  border: 1px solid #CDEEE0;
+  border-radius: 8px;
+  padding: 4px 12px;
+}
+
+/* ============================================================
+   ADMONITIONS personalizadas
+   ============================================================ */
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 0 12px 12px 0;
+  border-left-width: 6px;
+  font-size: .76rem;
+}
+
+/* NOTE / abstract → esmeralda (marca) */
+.md-typeset .admonition.note,
+.md-typeset .admonition.abstract {
+  border-color: var(--dawfs-esmeralda);
+  background: var(--dawfs-menta-fondo);
+}
+.md-typeset .note > .admonition-title,
+.md-typeset .abstract > .admonition-title {
+  background: rgba(16, 185, 129, .12);
+  color: var(--dawfs-teal);
+}
+
+/* WARNING / "Error frecuente" → ámbar */
+.md-typeset .admonition.warning {
+  border-color: #b45309;
+  background: #fbf1e3;
+}
+.md-typeset .warning > .admonition-title {
+  background: rgba(180, 83, 9, .12);
+  color: #92400e;
+}
+
+/* SUCCESS / "Entregable" → grafito/teal */
+.md-typeset .admonition.success,
+.md-typeset .admonition.example {
+  border-color: var(--dawfs-grafito);
+  background: #eef2f6;
+}
+.md-typeset .success > .admonition-title,
+.md-typeset .example > .admonition-title {
+  background: rgba(15, 23, 42, .08);
+  color: var(--dawfs-grafito);
+}
+
+/* QUOTE / "Para saber más" → esmeralda */
+.md-typeset .admonition.quote {
+  border-color: var(--dawfs-esmeralda);
+  background: var(--dawfs-menta-fondo);
+}
+.md-typeset .quote > .admonition-title {
+  background: rgba(16, 185, 129, .12);
+  color: var(--dawfs-teal);
+}
+
+/* CUSTOM: "Momento IA" (tipo `ia`) → violeta */
+.md-typeset .admonition.ia,
+.md-typeset details.ia {
+  border-color: #7C3AED;
+  background: #f3eeff;
+}
+.md-typeset .ia > .admonition-title,
+.md-typeset .ia > summary {
+  background: rgba(124, 58, 237, .12);
+  color: #6b21a8;
+}
+.md-typeset .ia > .admonition-title::before,
+.md-typeset .ia > summary::before {
+  background-color: #7C3AED;
+  -webkit-mask-image: var(--md-admonition-icon--note);
+          mask-image: var(--md-admonition-icon--note);
+  content: "";
+}
+
+/* CUSTOM: "WOW · demo en vivo" (tipo `wow`) → rojo */
+.md-typeset .admonition.wow,
+.md-typeset details.wow {
+  border-color: #F43F5E;
+  background: #fff1f3;
+}
+.md-typeset .wow > .admonition-title,
+.md-typeset .wow > summary {
+  background: rgba(244, 63, 94, .12);
+  color: #be123c;
+}
+
+/* ---------- Iconos coherentes ---------- */
+.md-typeset .note > .admonition-title::before,
+.md-typeset .abstract > .admonition-title::before,
+.md-typeset .quote > .admonition-title::before {
+  background-color: var(--dawfs-teal);
+}
+.md-typeset .warning > .admonition-title::before {
+  background-color: #92400e;
+}
+.md-typeset .wow > .admonition-title::before,
+.md-typeset .wow > summary::before {
+  background-color: #be123c;
+  -webkit-mask-image: var(--md-admonition-icon--tip);
+          mask-image: var(--md-admonition-icon--tip);
+}
+.md-typeset .example > .admonition-title::before,
+.md-typeset .success > .admonition-title::before {
+  background-color: var(--dawfs-grafito);
+}
+
+/* ---------- Tablas ---------- */
+
+/* Desplegable «Referencias» (overrides/partials/tabs.html) — ya incluido en la base */
+/* Unidad en una sola página (javascripts/bloques.js): izquierda = bloques, derecha = índice del bloque actual */
+.dawfs-bloques { margin: .3rem 0 0 .6rem; border-left: 2px solid var(--dawfs-line); }
+.dawfs-bloques .md-nav__link { margin-top: .45em; padding-left: .6rem; }
+.dawfs-una-pagina .md-sidebar--secondary .md-nav--secondary > .md-nav__list > .md-nav__item { display: none; }
+.dawfs-una-pagina .md-sidebar--secondary .md-nav--secondary > .md-nav__list > .md-nav__item.dawfs-actual { display: block; }
+.dawfs-una-pagina .md-sidebar--secondary .md-nav--secondary > .md-nav__list > .md-nav__item.dawfs-actual > .md-nav__link { font-weight: 700; color: var(--dawfs-ink); }
+
+/* Ciclo del sprint (SVG en proyectos/sprints) */
+.md-typeset .dawfs-ciclo { max-width: 660px; margin: 1.2rem auto; }
+.md-typeset .dawfs-ciclo svg { width: 100%; height: auto; display: block; }
+.dawfs-ciclo .c-arco { fill: none; stroke: var(--dawfs-red); stroke-width: 3; }
+.dawfs-ciclo .c-punta { fill: var(--dawfs-red); }
+.dawfs-ciclo .c-caja { fill: var(--dawfs-blue-t); stroke: var(--dawfs-red-d); stroke-width: 1.5; }
+.dawfs-ciclo .c-destacada { fill: var(--dawfs-red-t); stroke-width: 2.5; }
+[data-md-color-scheme="slate"] .dawfs-ciclo .c-destacada { fill: #14453A; }
+.dawfs-ciclo text { text-anchor: middle; font-family: var(--md-text-font-family, Roboto), sans-serif; }
+.dawfs-ciclo .c-titulo { font-size: 17px; font-weight: 700; fill: var(--dawfs-ink); }
+.dawfs-ciclo .c-sub { font-size: 13.5px; fill: var(--dawfs-muted); }
+.dawfs-ciclo .c-centro { font-family: var(--al-heading); font-size: 34px; fill: var(--dawfs-ink); letter-spacing: .04em; }
+.dawfs-ciclo .c-centro-sub { font-size: 15px; fill: var(--dawfs-muted); }
+.md-typeset .dawfs-ramas { max-width: 720px; }
+.dawfs-ciclo .c-rama { font-family: "JetBrains Mono", Menlo, monospace; font-size: 14.5px; font-weight: 700; fill: var(--dawfs-ink); }
+.dawfs-ciclo .c-etiqueta { font-size: 13.5px; fill: var(--dawfs-muted); }
+.md-typeset .dawfs-partes { max-width: 700px; }
+.dawfs-ciclo text.c-item, .dawfs-ciclo text.c-item-s { text-anchor: start; }
+.dawfs-ciclo .c-item { font-size: 15px; font-weight: 700; fill: var(--dawfs-ink); }
+.dawfs-ciclo .c-item-s { font-family: "JetBrains Mono", Menlo, monospace; font-size: 12px; fill: var(--dawfs-muted); }
+.dawfs-ciclo .c-item-s.c-plano { font-family: var(--md-text-font-family, Roboto), sans-serif; font-size: 13px; }
