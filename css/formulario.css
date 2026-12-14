@@ -1,0 +1,414 @@
+@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap');
+
+:root {
+    --fondo: #0B101B;
+    --superficie: #0F172A;
+    --rojo: #E10600;
+    --rojo-hover: #B80500;
+    --texto: #FFFFFF;
+    --texto-secundario: #A0A7B3;
+    --borde: #293345;
+    --radio: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: 'Titillium Web', sans-serif;
+    min-height: 100vh;
+    color-scheme: dark;
+}
+
+/* CABECERA */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 48px;
+    background: var(--superficie);
+    border-bottom: 1px solid var(--borde);
+}
+
+header h1 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+header nav {
+    display: flex;
+    gap: 12px;
+}
+
+header nav button {
+    background: transparent;
+    color: var(--texto-secundario);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 24px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+header nav button:hover {
+    background: var(--borde);
+    color: white;
+}
+
+header nav button.activa,
+header nav button.active {
+    background: var(--rojo);
+    color: white;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 24px;
+}
+
+/* SISTEMA DE VISTAS */
+
+.vista {
+    display: none;
+}
+
+.vista.activa {
+    display: block;
+}
+
+.vista h2 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.vista p {
+    color: var(--texto-secundario);
+    font-size: 16px;
+    margin-bottom: 24px;
+}
+
+/* REGISTRO Y CONTACTO */
+
+#vista-registro,
+#vista-contacto {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+form {
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 24px;
+    padding: 32px;
+    margin-bottom: 32px;
+}
+
+/* CAMPOS */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--fondo);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--texto-secundario);
+    opacity: 0.7;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--rojo);
+    box-shadow: 0 0 0 3px rgba(225, 6, 0, 0.12);
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+select {
+    cursor: pointer;
+}
+
+/* CHECKBOX */
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--rojo);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+.campo:has(input[type="checkbox"]) {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* BOTONES */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+form button[type="submit"],
+form button:not([type]) {
+    width: 100%;
+    background: var(--rojo);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 24px;
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 12px;
+    transition: 0.2s ease;
+}
+
+form button[type="submit"]:hover,
+form button:not([type]):hover {
+    background: var(--rojo-hover);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* VALIDACIONES */
+
+.error,
+.mensaje-error {
+    color: #FF6262;
+    font-size: 14px;
+}
+
+input.invalido,
+input.error,
+textarea.error,
+select.error {
+    border-color: #FF6262;
+}
+
+input.valido {
+    border-color: #22C55E;
+}
+
+.contador,
+.char-counter,
+#contador-mensaje {
+    color: var(--texto-secundario);
+    font-size: 13px;
+    text-align: right;
+}
+
+/* TABLAS DE USUARIOS Y MENSAJES */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--superficie);
+    border-radius: var(--radio);
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--borde);
+}
+
+th {
+    background: #192338;
+    font-weight: 700;
+}
+
+tbody tr:hover {
+    background: #192338;
+}
+
+td button {
+    background: var(--borde);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    margin: 4px;
+}
+
+td button:hover {
+    background: var(--rojo);
+}
+
+/* DIÁLOGOS */
+
+dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(500px, 90%);
+    background: var(--superficie);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 24px;
+    padding: 32px;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    header nav button {
+        padding: 8px 16px;
+    }
+
+    main {
+        padding: 24px 16px;
+    }
+
+    form {
+        padding: 24px;
+    }
+
+    .vista h2 {
+        font-size: 28px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+header h1 a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+header h1 a:hover {
+    color: #E10600;
+}
+
+/* CABECERA APEXCORE */
+
+body > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0F172A;
+    padding: 20px 48px;
+    border-bottom: 1px solid #293345;
+}
+
+h1 a,
+h1 a:visited {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+h1 a:hover {
+    color: #E10600;
+}
+
+/* NAVEGACIÓN */
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+nav button[data-vista] {
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    font-family: 'Titillium Web', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+nav button[data-vista]:hover {
+    background: #293345;
+}
+
+nav button.activa,
+nav button.active {
+    background: #E10600;
+    color: #FFFFFF;
+}
+
+/* VISTA SELECCIONADA */
+
+body:has(#vista-registro.activa) button[data-vista="registro"],
+body:has(#vista-contacto.activa) button[data-vista="contacto"],
+body:has(#vista-usuarios.activa) button[data-vista="usuarios"],
+body:has(#vista-mensajes.activa) button[data-vista="mensajes"] {
+    background: #E10600;
+    color: #FFFFFF;
+}
